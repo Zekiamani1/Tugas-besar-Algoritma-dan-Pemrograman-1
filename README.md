@@ -1,8 +1,10 @@
-# IF1210-Tubes-01
+# Fitur-fitur yg berhubungan dengan MATRIX (denah rumah sakit)
+Termasuk didalamnya:
 
-Deadline terdekat:
-  Sebelum asistensi pada tanggal 10 mei, diharapkan semua implementasi adt sudah dibuat + 1 fitur masing masing
+- ADT MATRIX
+- LIHAT_DENAH
+- LIHAT_RUANGAN
+- LIHAT_SEMUA_ANTRIAN
+- ASSIGN_DOKTER
 
-NB: Jangan push ke main yah, main hanya akan di merge dengan branch ketika sudah yakin bahwa fitur yg dibuat sudah bener
-Kalo ada pertanyaan langsung aja chat di grup
-SEMANGAT
+NB: sebaiknya LIHAT_SEMUA_ANTRIAN dikerjakan terakhir, karena perlu data dari antrian (queue)
