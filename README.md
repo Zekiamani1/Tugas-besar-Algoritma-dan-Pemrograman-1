@@ -4,4 +4,5 @@ termasuk didalamnya:
 - PULANGDOK
 - MINUM_OBAT
 - PENAWAR
+
 NB: sebaiknya PULANGDOK dikerjakan terakhir karena berurusan dengan antrian (queue)
