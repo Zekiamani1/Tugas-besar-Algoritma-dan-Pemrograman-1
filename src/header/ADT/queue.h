@@ -1,26 +1,10 @@
 #ifndef QUEUE_H
 #define QUEUE_H
-
+#include "user.h"
 #include <stdbool.h>
 //data pasien dalam antrian
-typedef struct {
-    char id_pasien[20];
-    char nama_pasien[50];
-    float suhu_tubuh;
-    int tekanan_darah_sistol;
-    int tekanan_darah_diastol;
-    int detak_jantung;
-    float saturasi_oksigen;
-    int kadar_gula_darah;
-    float berat_badan;
-    float tinggi_badan;
-    int kadar_kolesterol;
-    int kadar_kolesterol_ldl;
-    int trombosit;
-} DataMedis;
-
 typedef struct AntrianNode {
-    DataMedis data_pasien;
+    user data_pasien;
     struct AntrianNode* next;
 } AntrianNode;
 
@@ -38,17 +22,17 @@ void initQueue(QueueDokter* q, const char* id_dokter, const char* nama_dokter, c
 //inisialisai queue
 bool isQueueEmpty(QueueDokter* q);
 //cek queue kosong ?
-void enqueue(QueueDokter* q, DataMedis data);
+void enqueue(QueueDokter* q, user data);
 //tambah antrian (rear)
-DataMedis dequeue(QueueDokter* q);
+user dequeue(QueueDokter* q);
 //hapus antrian (front)
 int queueSize(QueueDokter* q);
 //ukuran queue
-DataMedis peekQueue(QueueDokter* q);
+user peekQueue(QueueDokter* q);
 //melihat antrian paling depan
-int findPatientPosition(QueueDokter* q, const char* id_pasien);
+int findPatientPosition(QueueDokter* q, int id_pasien);
 //menemukan lokasi pasien dalam antrian
-void displayQueueInfo(QueueDokter* q, const char* id_pasien);
+void displayQueueInfo(QueueDokter* q, int id_pasien);
 //memberikan informasi antrian
 void freeQueue(QueueDokter* q);
 //bersihakn memori

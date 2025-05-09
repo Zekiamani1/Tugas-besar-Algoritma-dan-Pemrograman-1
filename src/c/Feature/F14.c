@@ -24,13 +24,13 @@ bool validateBloodPressure(int sistol, int diastol) {
     return true;
 }
 
-DataMedis inputMedicalData(const char* id_pasien, const char* nama_pasien) {
-    DataMedis data;
-    strncpy(data.id_pasien, id_pasien, sizeof(data.id_pasien));
-    strncpy(data.nama_pasien, nama_pasien, sizeof(data.nama_pasien));
+user inputMedicalData(int id_pasien, const char* nama_pasien) {
+    user data;
+    data.id=id_pasien;
+    strncpy(data.username, nama_pasien, sizeof(data.username));
     
     printf("Silakan masukkan data check-up Anda:\n");
-    
+
     do {
         printf("Suhu Tubuh (Celsius): ");
         scanf("%f", &data.suhu_tubuh);
@@ -38,8 +38,8 @@ DataMedis inputMedicalData(const char* id_pasien, const char* nama_pasien) {
     
     do {
         printf("Tekanan Darah (sistol/diastol, contoh 120 80): ");
-        scanf("%d %d", &data.tekanan_darah_sistol, &data.tekanan_darah_diastol);
-    } while (!validateBloodPressure(data.tekanan_darah_sistol, data.tekanan_darah_diastol));
+        scanf("%d %d", &data.tekanan_darah_sistolik, &data.tekanan_darah_diastolik);
+    } while (!validateBloodPressure(data.tekanan_darah_sistolik, data.tekanan_darah_diastolik));
     
     do {
         printf("Detak Jantung (bpm): ");
@@ -90,6 +90,7 @@ DataMedis inputMedicalData(const char* id_pasien, const char* nama_pasien) {
 }
 
 void daftar_checkup(QueueDokter* dokterList, int dokterCount, const char* currentUserId, const char* currentUserName) {
+    //nb:ganti dokterlist jadi matrix
     for (int i = 0; i < dokterCount; i++) {
         if (findPatientPosition(&dokterList[i], currentUserId) != -1) {
             printf("Anda sudah terdaftar dalam antrian check-up!\n");
@@ -98,7 +99,7 @@ void daftar_checkup(QueueDokter* dokterList, int dokterCount, const char* curren
         }
     }
     
-    DataMedis data = inputMedicalData(currentUserId, currentUserName);
+    user data = inputMedicalData(currentUserId, currentUserName);
     printf("\nBerikut adalah daftar dokter yang tersedia:\n");
     for (int i = 0; i < dokterCount; i++) {
         printf("%d. %s - %s - %s (Antrian: %d orang)\n", 
@@ -121,4 +122,5 @@ void daftar_checkup(QueueDokter* dokterList, int dokterCount, const char* curren
     printf("Anda terdaftar pada antrian %s di ruangan %s.\n", 
            dokterList[pilihan-1].nama_dokter, dokterList[pilihan-1].ruangan);
     printf("Posisi antrian Anda: %d\n", dokterList[pilihan-1].size);
+    //ubah data user yg menjadi session context
 }

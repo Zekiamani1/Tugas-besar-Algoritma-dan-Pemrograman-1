@@ -16,7 +16,7 @@ bool isQueueEmpty(QueueDokter* q) {
     return q->front == NULL;
 }
 
-void enqueue(QueueDokter* q, DataMedis data) {
+void enqueue(QueueDokter* q, user data) {
     AntrianNode* newNode = (AntrianNode*)malloc(sizeof(AntrianNode));
     if (!newNode) {
         printf("Gagal alokasi memori untuk antrian baru\n");
@@ -35,14 +35,14 @@ void enqueue(QueueDokter* q, DataMedis data) {
     q->size++;
 }
 
-DataMedis dequeue(QueueDokter* q) {
+user dequeue(QueueDokter* q) {
     if (isQueueEmpty(q)) {
-        DataMedis emptyData = {0};
+        user emptyData = {0};
         return emptyData;
     }
     
     AntrianNode* temp = q->front;
-    DataMedis data = temp->data_pasien;
+    user data = temp->data_pasien;
     
     q->front = q->front->next;
     if (q->front == NULL) {
@@ -58,15 +58,15 @@ int queueSize(QueueDokter* q) {
     return q->size;
 }
 
-DataMedis peekQueue(QueueDokter* q) {
+user peekQueue(QueueDokter* q) {
     if (isQueueEmpty(q)) {
-        DataMedis emptyData = {0};
+        user emptyData = {0};
         return emptyData;
     }
     return q->front->data_pasien;
 }
 
-int findPatientPosition(QueueDokter* q, const char* id_pasien) {
+int findPatientPosition(QueueDokter* q, int id_pasien) {
     if (isQueueEmpty(q)) {
         return -1;
     }
@@ -75,7 +75,7 @@ int findPatientPosition(QueueDokter* q, const char* id_pasien) {
     int position = 1;
     
     while (current != NULL) {
-        if (strcmp(current->data_pasien.id_pasien, id_pasien) == 0) {
+        if (current->data_pasien.id== id_pasien) {
             return position;
         }
         current = current->next;
@@ -85,7 +85,7 @@ int findPatientPosition(QueueDokter* q, const char* id_pasien) {
     return -1; // Pasien tidak ditemukan
 }
 
-void displayQueueInfo(QueueDokter* q, const char* id_pasien) {
+void displayQueueInfo(QueueDokter* q, int id_pasien) {
     int position = findPatientPosition(q, id_pasien);
     if (position == -1) {
         printf("Anda belum terdaftar dalam antrian check-up!\n");
