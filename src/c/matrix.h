@@ -2,7 +2,7 @@
 #define MAX_ROWS 100
 #define MAX_COLS 100
 typedef struct{
-    float data[MAX_ROWS][MAX_COLS];
+    ruang data[MAX_ROWS][MAX_COLS];
     int rows;
     int cols;
 } Matrix;
