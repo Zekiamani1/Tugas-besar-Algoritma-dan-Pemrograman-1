@@ -1,0 +1,190 @@
+#include "../../header/ADT/listdinuser.h"
+
+void CreateListDinUser(ListDin *l, int capacity){
+    CAPACITY(*l)=capacity;
+    BUFFER(*l)=(user *)malloc(capacity* sizeof(user));
+    NEFF(*l)=0;
+}
+
+void dealocateListUser(ListDin *l){
+    CAPACITY(*l)=0; 
+    NEFF(*l)=0;
+    free(BUFFER(*l));
+}
+int listUserLength(ListDin l){
+    return NEFF(l);
+}
+IdxType ListDinUser_getFirstIdx(ListDin l){
+    return 0;
+}
+IdxType ListDinUser_getLastIdx(ListDin l){
+    return NEFF(l)-1;
+}
+/* ********** Test Indeks yang valid ********** */
+boolean ListDinUser_isIdxValid(ListDin l, IdxType i){
+    if(0<=i && i<CAPACITY(l)){
+        return true;
+    }else{
+        return false;
+    }
+}
+boolean ListDinUser_isIdxEff(ListDin l, IdxType i){
+    if(0<=i && i<NEFF(l)){
+        return true;
+    }else{
+        return false;
+    }
+
+}
+boolean ListDinUser_isEmpty(ListDin l){
+    if(NEFF(l)==0){
+        return true;
+    } else{
+        return false;
+    }
+}
+boolean ListDinUser_isFull(ListDin l){
+    if(NEFF(l)==CAPACITY(l)){
+        return true;
+    } else{
+        return false;
+    }
+}
+boolean isListEqual(ListDin l1, ListDin l2){
+    boolean cek=true;
+    if(listUserLength(l1)!=listUserLength(l2)){
+    cek=false;
+    } 
+    else{
+    for (int i = 0; i < listUserLength(l1); i++)
+    {
+        if(!UserIsEqual(ELMT(l1,i),ELMT(l2,i))){
+            cek = false;
+        }
+    }
+    
+    }
+    return cek;
+}
+IdxType ListDinUser_indexFromId(ListDin l, int val){
+    for (int i = 0; i < listUserLength(l); i++)
+    {
+        if (ELMT(l,i).id==val)
+        {
+            return i;
+        }
+    }
+    return IDX_UNDEF;
+}
+IdxType ListDinUser_indexFromName(ListDin l, char name[]){
+        for (int i = 0; i < listUserLength(l); i++)
+        {
+            if (!(strcmpi(ELMT(l,i).username,name)))
+            {
+                return i;
+            }
+        }
+        return IDX_UNDEF;
+    }
+
+void ListDinUser_copyList(ListDin lIn, ListDin *lOut){
+    CreateListDinUser(lOut,CAPACITY(lIn));
+    NEFF(*lOut)=NEFF(lIn);
+    for (int i = 0; i < listUserLength(lIn); i++)
+    {
+        usercopy(ELMT(lIn,i),&ELMT(*lOut,i));
+    }
+}
+void ListDinUser_sortl(ListDin *l, boolean asc){
+    user temp;
+    if(asc==1){    
+        for (int i = 0; i < listUserLength(*l); ++i) {
+            for (int j = i + 1; j < listUserLength(*l); ++j) {
+                if (strcmpi(ELMT(*l,i).username, ELMT(*l,j).username) > 0) {
+                    usercopy(ELMT(*l,i),&temp);
+                    usercopy(ELMT(*l,j),&ELMT(*l,i));
+                    usercopy(temp,&ELMT(*l,j));
+                }
+            }
+        }
+    } else{
+        for (int i = 0; i < listUserLength(*l); ++i) {
+            for (int j = i + 1; j < listUserLength(*l); ++j) {
+                if (strcmpi(ELMT(*l,i).username, ELMT(*l,j).username) < 0) {
+                    usercopy(ELMT(*l,i),&temp);
+                    usercopy(ELMT(*l,j),&ELMT(*l,i));
+                    usercopy(temp,&ELMT(*l,j));
+                }
+            }
+        }
+    }
+
+}
+void ListDinUser_sort(ListDin *l, boolean asc){
+    if(asc==1){
+        for (int i = 0; i < listUserLength(*l); i++)
+        {
+            int min_idx = i;
+            for (int j = i + 1; j < listUserLength(*l); j++) {
+                if (ELMT(*l,j).id < ELMT(*l,min_idx).id) {
+                    min_idx = j;
+                }
+            }
+            user temp;
+            usercopy(ELMT(*l,i),&temp);
+            usercopy(ELMT(*l,min_idx),&ELMT(*l,i));
+            usercopy(temp,&ELMT(*l,min_idx));
+        }
+        
+    }else{
+        for (int i = 0; i < listUserLength(*l); i++)
+        {
+            int max_idx = i;
+            for (int j = i + 1; j < listUserLength(*l); j++) {
+                if (ELMT(*l,j).id > ELMT(*l,max_idx).id) {
+                    max_idx = j;
+                }
+            }
+            user temp;
+            usercopy(ELMT(*l,i),&temp);
+            usercopy(ELMT(*l,max_idx),&ELMT(*l,i));
+            usercopy(temp,&ELMT(*l,max_idx));
+            
+        }
+        
+
+    }
+}
+void ListDinUser_insertLast(ListDin *l, user val){
+    if(ListDinUser_isFull(*l)){
+        expandList(l,2*listUserLength(*l));
+    }
+    int i=listUserLength(*l);
+    ELMT(*l,i)=val;
+    NEFF(*l)+=1;
+}
+void ListDinUser_deleteLast(ListDin *l, user *val){
+    int i= listUserLength(*l)-1;
+    *val=ELMT(*l,i);
+    NEFF(*l)-=1;
+}
+void printlist(ListDin l){
+    for (int i = 0; i < listUserLength(l); i++)
+    {
+        printf("%d %s %s %s %s %f %d %d %d %f %d %f %d %d %d %d\n",ELMT(l,i).id, ELMT(l,i).username, ELMT(l,i).password,ELMT(l,i).role,ELMT(l,i).riwayat_penyakit,ELMT(l,i).suhu_tubuh,ELMT(l,i).tekanan_darah_sistolik,ELMT(l,i).tekanan_darah_diastolik,ELMT(l,i).detak_jantung,ELMT(l,i).saturasi_oksigen,ELMT(l,i).kadar_gula_darah,ELMT(l,i).berat_badan,ELMT(l,i).tinggi_badan,ELMT(l,i).kadar_kolesterol,ELMT(l,i).kadar_kolesterol_ldl,ELMT(l,i).trombosit);
+    }
+}
+
+
+void expandList(ListDin *l, int num){
+    CAPACITY(*l)+=num;
+    BUFFER(*l)=(user *)realloc(BUFFER(*l),CAPACITY(*l)*sizeof(user));
+}
+void shrinkList(ListDin *l, int num){
+    CAPACITY(*l)-=num;
+    BUFFER(*l)=(user *)realloc(BUFFER(*l),CAPACITY(*l)*sizeof(user));
+}
+void compressList(ListDin *l){
+    CAPACITY(*l)=NEFF(*l);
+    BUFFER(*l)=(user *)realloc(BUFFER(*l),CAPACITY(*l)*sizeof(user));
+}

@@ -1,7 +1,10 @@
-# Fitur-fitur yg berhubungan dengan queue (antrian pasien)
-termasuk didalamnya:
-- ADT queue
-- DAFTAR_CHECKUP
-- ANTRIAN
-- 
-NB: sebaiknya queue dikerjakan secepat mungkin, karena fitur PULANGDOK dan LIHAT_SEMUA_RUANGAN perlu data antrian.
+# IF1210-Tubes-01
+
+Deadline terdekat:
+  Sebelum asistensi pada tanggal 10 mei, diharapkan semua implementasi adt sudah dibuat + 1 fitur masing masing
+
+NB: Jangan langsung push ke main yah
+
+Kalo ada pertanyaan langsung aja chat di grup
+SEMANGAT
+
