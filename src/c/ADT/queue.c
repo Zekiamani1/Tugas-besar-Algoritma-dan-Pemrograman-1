@@ -1,15 +1,11 @@
-#include "queue.h"
+#include "../../header/ADT/queue.h"
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
 
-void initQueue(QueueDokter* q, const char* id_dokter, const char* nama_dokter, const char* spesialisasi, const char* ruangan) {
+void initQueue(QueueDokter* q) {
     q->front = q->rear = NULL;
     q->size = 0;
-    strncpy(q->id_dokter, id_dokter, sizeof(q->id_dokter));
-    strncpy(q->nama_dokter, nama_dokter, sizeof(q->nama_dokter));
-    strncpy(q->spesialisasi, spesialisasi, sizeof(q->spesialisasi));
-    strncpy(q->ruangan, ruangan, sizeof(q->ruangan));
 }
 
 bool isQueueEmpty(QueueDokter* q) {
@@ -85,16 +81,11 @@ int findPatientPosition(QueueDokter* q, int id_pasien) {
     return -1; // Pasien tidak ditemukan
 }
 
-void displayQueueInfo(QueueDokter* q, int id_pasien) {
-    int position = findPatientPosition(q, id_pasien);
-    if (position == -1) {
-        printf("Anda belum terdaftar dalam antrian check-up!\n");
-        printf("Silakan daftar terlebih dahulu dengan command DAFTAR_CHECKUP.\n");
-    } else {
-        printf("Status antrian Anda:\n");
-        printf("Dokter: %s\n", q->nama_dokter);
-        printf("Ruangan: %s\n", q->ruangan);
-        printf("Posisi antrian: %d dari %d\n", position, q->size);
+void printQueue(QueueDokter *q){
+    AntrianNode* current = q->front;
+    for(int i=0; i < q->size; i++){
+        printf("    %d. %s\n", i+1, current->data_pasien.username);
+        current = current->next;
     }
 }
 
