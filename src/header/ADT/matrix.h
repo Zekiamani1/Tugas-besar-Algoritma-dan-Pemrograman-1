@@ -23,6 +23,6 @@ void PrintDenah(Matrix denah);
 //menampilan denah sesuai spesifikasi tubes
 void PrintSemuaAntrian(Matrix denah);
 //menampilan denah dan semua antrian pada setiap ruangan sesuai spesifikasi tubes
-
+void findPatientPositionOnMatrix(Matrix denah, int currentUserId);
 
 

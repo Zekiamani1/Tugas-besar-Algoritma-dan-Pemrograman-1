@@ -1,12 +1,12 @@
 #include "user.h"
 #include "queue.h"
 typedef struct {
-    char koderuang[2];//formatnya seperti A1, berarti di baris 1, colom 1
+    char koderuang[2];
     int kapasitas;
     int jumlahPasien;
     user dokter;
     user pasien[10];
-    QueueDokter antrian; //tunggu adt queue
+    QueueDokter antrian;
 }ruang;
 void CreateRuangan(ruang *ruangan,char koderuang[],int kapasitas);
 //membuat sebuah ruang
