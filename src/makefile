@@ -1,74 +1,47 @@
-# This is a makefile for compiling your whole project.
-# It is used to compile all the source files in the src directory and link them together.
-# It is also used to clean up the build directory and remove all the object files and the executable.
-# The makefile is used to compile the project using the gcc compiler.
+# Thanks to Job Vranish (https://spin.atomicobject.com/2016/08/26/makefile-c-projects/)
+TARGET_EXEC := final_program
 
-# Things to explore:
-# - Linux, MacOS, WSL for Windows
-# - Makefile variables
-# - Makefile rules
-# - Makefile targets
-# - Makefile dependencies
-# - Makefile commands
+BUILD_DIR := ./build
+SRC_DIRS := ./src
 
-# ---------------------- Example makefile for a C project ----------------------
+# Find all the C and C++ files we want to compile
+# Note the single quotes around the * expressions. The shell will incorrectly expand these otherwise, but we want to send the * directly to the find command.
+SRCS := $(shell find $(SRC_DIRS) -name '*.c')
 
-# This is variable that specifies the compiler to use.
-CC = gcc
-# This is variable that specifies the compiler flags to use.
-CFLAGS = -g -Wall
-# This is variable that specifies the source files to compile.
-SRCS = $(wildcard *.c)
-# This is variable that specifies the object files to create.
-OBJS = $(SRCS:.c=.o)
-# This is variable that specifies the name of the executable file.
-TARGET = main
-# This is variable that specifies target compile directory.
-TARGET_DIR = build
+# Prepends BUILD_DIR and appends .o to every src file
+# As an example, ./your_dir/hello.cpp turns into ./build/./your_dir/hello.cpp.o
+OBJS := $(SRCS:%=$(BUILD_DIR)/%.o)
 
+# String substitution (suffix version without %).
+# As an example, ./build/hello.cpp.o turns into ./build/hello.cpp.d
+DEPS := $(OBJS:.o=.d)
 
-# TODO: Explore best practices for makefiles
-# HINT: Do step by step compilation and linking (e.g. compile all .c files to .o files, then link them together to create the executable)
-# HINT: Specify output directory for object files and executable (e.g. build/) and ignore the build directory in the git repository
+# Every folder in ./src will need to be passed to GCC so that it can find header files
+INC_DIRS := $(shell find $(SRC_DIRS) -type d)
+# Add a prefix to INC_DIRS. So moduleA would become -ImoduleA. GCC understands this -I flag
+INC_FLAGS := $(addprefix -I,$(INC_DIRS))
 
+# The -MMD and -MP flags together generate Makefiles for us!
+# These files will have .d instead of .o as the output.
+CPPFLAGS := $(INC_FLAGS) -MMD -MP
 
-# This is default target that is used to compile the project.
-main: main.c
-	@echo "Compiling the project..."
-	@echo "Compiling source files..."
-	@$(MAKE) compile
-	@echo "Linking object files..."
-	@$(MAKE) link
-	@echo "Build complete."
+# The final build step.
+$(BUILD_DIR)/$(TARGET_EXEC): $(OBJS)
+    $(CXX) $(OBJS) -o $@ $(LDFLAGS)
 
-# This target is used to compile all the source files in the src directory.
-# The -g option is used to generate debug information.
-# The -Wall option is used to enable all compiler warnings.
-# The -c option is used to compile the source files without linking them.
-# *.c: compile all C source files in the current directory
-compile:
-	mkdir -p build
-	$(CC) $(CFLAGS) -c $(SRCS) -o $(TARGET_DIR)/$(OBJS)
+# Build step for C source
+$(BUILD_DIR)/%.c.o: %.c
+    mkdir -p $(dir $@)
+    $(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
-
-# This target is used to link the object files and create the executable.
-# The -o option specifies the output file name.
-link:
-	$(CC) $(CFLAGS) -o $(TARGET) $(TARGET_DIR)/$(OBJS)
-
-# This target is used to compile all the source files in the src directory and link them together.
+.PHONY: clean
 clean:
-	rm -rf build
-	rm -f $(TARGET)
-	rm -f *.o
-	rm -f *.out
-	rm -f *.exe
-	rm -f *.a
-	rm -f *.so
-	rm -f *.dll
-	rm -f *.dSYM
-	rm -f *.pdb
-	rm -f *.ilk
-	rm -f *.idb
-	rm -f *.lib
-	rm -f *.exp
+    rm -r $(BUILD_DIR)
+
+run:
+    $(BUILD_DIR)/$(TARGET_EXEC)
+
+# Include the .d makefiles. The - at the front suppresses the errors of missing
+# Makefiles. Initially, all the .d files will be missing, and we don't want those
+# errors to show up.
+-include $(DEPS)
