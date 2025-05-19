@@ -11,7 +11,7 @@ typedef struct
 {
     int id;
     char username[max_usn];
-    char password[13];
+    char password[max_usn];
     char role[8];
     char riwayat_penyakit[99];
     float suhu_tubuh;
@@ -25,6 +25,7 @@ typedef struct
     int kadar_kolesterol;
     int kadar_kolesterol_ldl;
     int trombosit;
+    char spesialisasi[max_usn];
 } user;
 
 void createUser(user *u);

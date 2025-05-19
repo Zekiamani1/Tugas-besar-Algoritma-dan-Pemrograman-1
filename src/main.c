@@ -1,10 +1,8 @@
 #include "header/Feature/initiate.h"
 #include "header/Feature/HandlePerintah.h"
 int main(){
-    printf("start\n");
-    LoadUserToListdin();
-    while(true){
-        
+    initiate();
+    while(1){
         command();
     }
 }

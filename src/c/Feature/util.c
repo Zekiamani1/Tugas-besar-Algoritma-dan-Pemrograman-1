@@ -1,5 +1,5 @@
 #include "../../header/Feature/util.h"
-void baca(FILE *input,char format[],int n,...){
+int baca(FILE *input,char format[],char separator,int n,...){
     va_list args;
     va_start(args,n);
     for (int i = 0; i < n; i++)
@@ -7,7 +7,7 @@ void baca(FILE *input,char format[],int n,...){
         char hasil[100];
         char huruf=fgetc(input);
         int j=0;
-        while (huruf!=',' && huruf!='\n' && !feof(input)){
+        while (huruf!=separator && huruf!='\n' && !feof(input)){
             hasil[j]= huruf;
             huruf = fgetc(input);
             j++;
@@ -28,9 +28,13 @@ void baca(FILE *input,char format[],int n,...){
             }
             ini[k]='\0';
         }
+        if(huruf=='\n'){
+            return 0;
+        }
     }
+    return 1;
     va_end(args);
-} //paten cik, mantap
+}
 char* RLE(char* src)
 {
     int srclen=strlen(src);

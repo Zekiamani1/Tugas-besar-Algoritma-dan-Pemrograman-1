@@ -1,3 +1,5 @@
+#ifndef _RUANG_H
+#define _RUANG_H
 #include "user.h"
 #include "queue.h"
 typedef struct {
@@ -5,7 +7,6 @@ typedef struct {
     int kapasitas;
     int jumlahPasien;
     user dokter;
-    user pasien[10];
     QueueDokter antrian;
 }ruang;
 void CreateRuangan(ruang *ruangan,char koderuang[],int kapasitas);
@@ -26,3 +27,4 @@ int UbahKodeRuangKeIdxCol(char kode[]);
 char *UbahIdxKeKodeRuang(int row, int col);
 //menerima input kode ruangan, dan mengubahnya menjadi index baris dan kolom pada denah
 //output: sebuah array dengan 2 elemen, yaitu index row dan colom, output[2]={index row, index colom}
+#endif

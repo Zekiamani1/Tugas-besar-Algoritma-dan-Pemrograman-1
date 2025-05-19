@@ -1,7 +1,7 @@
 #ifndef QUEUE_H
 #define QUEUE_H
 #include "user.h"
-#include <stdbool.h>
+#include "../Feature/boolean.h"
 //data pasien dalam antrian
 typedef struct AntrianNode {
     user data_pasien;
@@ -16,7 +16,7 @@ typedef struct {
 
 void initQueue(QueueDokter* q);
 //inisialisai queue
-bool isQueueEmpty(QueueDokter* q);
+boolean isQueueEmpty(QueueDokter* q);
 //cek queue kosong ?
 void enqueue(QueueDokter* q, user data);
 //tambah antrian (rear)

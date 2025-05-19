@@ -23,7 +23,9 @@ void regis(){
 void login(){
     char usn[max_usn];
     char pass[max_usn];
+    printf("username: ");
     scanf("%s",usn);
+    printf("password: ");
     scanf("%s",pass);
     int idx=ListDinUser_indexFromName(listuser,usn);
     if(idx!=IDX_UNDEF){

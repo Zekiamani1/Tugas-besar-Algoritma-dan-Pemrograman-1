@@ -1,6 +1,8 @@
 #include "../../header/Feature/HandlePerintah.h"
 extern boolean islogin;
 extern user sessioncontext;
+extern ListDin listuser;
+extern Matrix denah;
 void command(){
     char input[max_usn];
     if (islogin==true){
@@ -12,12 +14,24 @@ void command(){
         } else if (!strcmpi(input,"exit"))
         {
             exit(8);
+        }else if (!strcmpi(input,"lihat_denah"))
+        {
+            PrintDenah(&denah);
+        }else if (!strnicmp(input,"lihat_ruangan",13))
+        {
+            int row=UbahKodeRuangKeIdxRow(&input[14]);
+            int col = UbahKodeRuangKeIdxCol(&input[14]);
+            printf("%c%c %d %d",input[14],input[15],row,col);
+            PrintRuang(denah.data[row][col]);//<<<<<
         }
-
         if(!stricmp(sessioncontext.role,"pasien")){
             //isi dengan function spesifik untuk pasien
             if (!strcmpi(input,"help")){
                 menu("pasien");
+            }else if (!strcmpi(input,"ANTRIAN")){
+                antrian_saya(&denah,sessioncontext.id);
+            }else if (!strcmpi(input,"Daftar_Checkup")){
+                daftar_checkup(&denah,&sessioncontext);
             }
         }else if(!stricmp(sessioncontext.role,"dokter")){
             //isi dengan function spesifik untuk dokter
@@ -32,10 +46,30 @@ void command(){
             }else if (!strnicmp(input,"cari",4))
             {
                 CariUser(&input[4]);
-            }
-            else if (!strcmpi(input,"help")){
+            }else if (!strcmpi(input,"help")){
                 menu("manager");
-            }
+            }else if (!strcmpi(input,"SEMUA_ANTRIAN")){
+                PrintSemuaAntrian(&denah);
+            }else if (!strcmpi(input,"Tambah_dokter")){
+                TambahDokter();
+            }else if (!strcmpi(input,"ASSIGN_DOKTER")){
+                char username[max_usn];
+                char kode[max_usn];
+                printf("Username: ");
+                scanf("%s", username);
+                int idx=ListDinUser_indexFromName(listuser,username);
+                if(idx>=0){
+                   user dokter = ELMT(listuser,idx); 
+                    printf("Ruangan: ");
+                    scanf("%s", kode);
+                    int col = UbahKodeRuangKeIdxCol(kode);
+                    int row = UbahKodeRuangKeIdxRow(kode);
+                    AssignDokter(&denah.data[row][col],dokter);
+                    PrintRuang(denah.data[row][col]);
+                } else{
+                    printf("tidak ada dokter bernama %s",username);
+                }
+            } 
         }
     }
     else{

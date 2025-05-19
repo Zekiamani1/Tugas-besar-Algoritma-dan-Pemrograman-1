@@ -4,6 +4,10 @@
 #include <string.h>
 #include "authentication.h"
 #include "manajerial.h"
+#include "AntrianSaya.h"
+#include "DaftarCheckup.h"
+
+
 void command();
  //mengatur function mana saja yg di panggil ketika pengguna mengetikkan sebuah command
 

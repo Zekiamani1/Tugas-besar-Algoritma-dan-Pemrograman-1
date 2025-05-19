@@ -6,6 +6,6 @@
 #include <string.h>
 char* RLE(char* src);
 //mengembalikan string berisikan run length encoded dari input
-void baca(FILE *input,char format[],int n,...);
+int baca(FILE *input,char format[],char separator,int n,...);
 //memparsing file csv, ke variable yg menjadi parameter output.
 #endif

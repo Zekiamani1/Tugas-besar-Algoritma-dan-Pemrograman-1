@@ -8,7 +8,7 @@ void initQueue(QueueDokter* q) {
     q->size = 0;
 }
 
-bool isQueueEmpty(QueueDokter* q) {
+boolean isQueueEmpty(QueueDokter* q) {
     return q->front == NULL;
 }
 
