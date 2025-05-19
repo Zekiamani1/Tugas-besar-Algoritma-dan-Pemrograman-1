@@ -1,3 +1,5 @@
+#ifndef _MATRIX_H
+#define _MATRIX_H
 #include "ruang.h"
 #define MAX_ROWS 100
 #define MAX_COLS 100
@@ -19,10 +21,10 @@ char *CariKodeDariDokter(Matrix denah,char NamaDokter[]);
 //output: mengembalikan string kode ruangan yg sesuai
 //catatan, untuk mengecek username dokter gunakan dokter.username, ini berisikan string nama dari dokter tersebut.
 
-void PrintDenah(Matrix denah);
+void PrintDenah(Matrix *denah);
 //menampilan denah sesuai spesifikasi tubes
-void PrintSemuaAntrian(Matrix denah);
+void PrintSemuaAntrian(Matrix *denah);
 //menampilan denah dan semua antrian pada setiap ruangan sesuai spesifikasi tubes
-void findPatientPositionOnMatrix(Matrix denah, int currentUserId);
-
+void findPatientPositionOnMatrix(Matrix *denah, int currentUserId, int *row, int *col);
+#endif
 
