@@ -17,13 +17,15 @@ void usercopy(user uIn, user *uOut){
     uOut->kadar_kolesterol=uIn.kadar_kolesterol;
     uOut->kadar_kolesterol_ldl=uIn.kadar_kolesterol_ldl;
     uOut->trombosit=uIn.trombosit;
+    strcpy(uOut->spesialisasi,uIn.spesialisasi);
+
 }
 void createUser(user *u){
     u->id=0;
-    strcpy(u->username,"");
-    strcpy(u->password,"");
-    strcpy(u->role,"");
-    strcpy(u->riwayat_penyakit,"");
+    strcpy(u->username," ");
+    strcpy(u->password," ");
+    strcpy(u->role," ");
+    strcpy(u->riwayat_penyakit," ");
     u->suhu_tubuh=0;
     u->tekanan_darah_sistolik=0;
     u->tekanan_darah_diastolik=0;
@@ -35,6 +37,8 @@ void createUser(user *u){
     u->kadar_kolesterol=0;
     u->kadar_kolesterol_ldl=0;
     u->trombosit=0;
+    strcpy(u->spesialisasi,"");
+
 }
 boolean UserIsEqual(user u1, user u2){
     if(!strcmp(u1.username,u2.username)){
