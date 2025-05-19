@@ -7,7 +7,7 @@ void CreateRuangan(ruang *ruangan,char koderuang[],int kapasitas){
     createUser(&u);
     ruangan->dokter = u;
     QueueDokter q;
-    CreateQueue(&q);
+    initQueue(&q);
     ruangan->antrian = q;
 }
 
@@ -18,7 +18,7 @@ char *NamaDokter(ruang ruangan){
 }
 
 void PrintRuang(ruang ruangan){
-    printf("============ %s ============", ruangan.koderuang);
+    printf("============ %s ============\n", ruangan.koderuang);
     printf("Kapasitas   : %d\n", ruangan.kapasitas);
     printf("Dokter      : %s\n", ruangan.dokter.username);
     printf("Pasien di dalam ruangan:\n");
@@ -33,6 +33,8 @@ void PrintRuang(ruang ruangan){
 void AssignDokter(ruang *ruangan, user dokter){
     if(ruangan->dokter.id == 0){
         ruangan->dokter = dokter;
+    } else{
+        printf("dokter %s sudah menempati ruang ini", ruangan->dokter.username);
     }
 }
 
