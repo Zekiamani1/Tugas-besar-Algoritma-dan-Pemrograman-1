@@ -5,12 +5,18 @@ void TambahDokter(){
     createUser(&userbaru);
     char usn[max_usn];
     char pass[max_usn];
+    char spesialisasi[max_usn];
+    printf("username: ");
     scanf("%s",usn);
+    printf("password: ");
     scanf("%s",pass);
+    printf("spesialisasi: ");
+    scanf("%s",spesialisasi);
     userbaru.id=listUserLength(listuser);
     strcpy(userbaru.username,usn);
     strcpy(userbaru.password,pass);
     strcpy(userbaru.role,"dokter");
+    strcpy(userbaru.spesialisasi,spesialisasi);
     printf("\n\n");
     ListDinUser_sort(&listuser,1);
     userbaru.id=ELMT(listuser,ListDinUser_getLastIdx(listuser)).id + 1;
