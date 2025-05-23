@@ -1,5 +1,5 @@
-#ifndef MAPOBATPENYAKIT_H
-#define MAPOBATPENYAKIT_H
+#ifndef _MAPOBATPENYAKIT_H
+#define _MAPOBATPENYAKIT_H
 
 #include "Boolean.h" 
 
@@ -10,6 +10,12 @@
 
 typedef int KeyType;
 typedef int ElType;
+
+typedef struct {
+    int idPenyakit;
+    int idObat;
+    int urutanMinum;
+} ObatPenyakitFile;
 
 typedef struct {
     ElType idObat;
@@ -37,6 +43,9 @@ void CreateMapObatPenyakit(MapObatPenyakit *m, int capacity);
 void dealocateMapObatPenyakit(MapObatPenyakit *m);
 
 //Operasi Lain
+int lengthObatPenyakit(MapObatPenyakit m, KeyType idPenyakit);
+//Mengembalikan jumlah obat yang diperukan untuk menyembuhkan penyakit tersebut
+
 void sortUrutanObat(MapObatPenyakit *m, KeyType idPenyakit);
 //Mengurutkan obat yang diminum sesuai dengan elemen urutan minum
 
@@ -47,7 +56,7 @@ void setObatPenyakit(MapObatPenyakit *m, KeyType idPenyakit, ElType idObat, ElTy
 void unsetObatPenyakit(MapObatPenyakit *m, KeyType idPenyakit);
 //Menghilangkan address dengan key penyakit tersebut
 
-int findIdxPenyakit(MapObatPenyakit m, KeyType idPenyakit);
+int findIdxObatPenyakit(MapObatPenyakit m, KeyType idPenyakit);
 /*Mengembalikkan index key penyakit, untuk mengetahui adrress array obat*/
 
 boolean isMapEmpty(MapObatPenyakit m);

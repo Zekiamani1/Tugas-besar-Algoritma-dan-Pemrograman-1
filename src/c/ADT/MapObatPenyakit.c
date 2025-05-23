@@ -13,29 +13,38 @@ void dealocateMapObatPenyakit(MapObatPenyakit *m){
     m->Capacity=0; 
     m->nEff=0;
     free(m->buffer);
+    m->buffer = NULL;
+}
+
+int lengthObatPenyakit(MapObatPenyakit m, KeyType idPenyakit){
+    int idxPenyakit = findIdxObatPenyakit(m, idPenyakit);
+    if (idxPenyakit == IDX_UNDEF) return 0;
+    return m->buffer[idxPenyakit].size;
 }
 
 void sortUrutanObat(MapObatPenyakit *m, KeyType idPenyakit){
+    int idxPenyakit = findIdxObatPenyakit(m, idPenyakit);
+
     if(isMapEmpty(*m) || isMapObatPenyakitEmpty(*m, idPenyakit)){
         return;
     }
 
-    for(int i = 0; i < m->buffer[idPenyakit].size - 1; i++){
+    for(int i = 0; i < m->buffer[idxPenyakit].size - 1; i++){
         int IMin = i;
-        for(int j = i+1; j < m->buffer[idPenyakit].size; j++){
-            if(m->buffer[idPenyakit].obat[j].urutanMinum < m->buffer[idPenyakit].obat[IMin].urutanMinum){
+        for(int j = i+1; j < m->buffer[idxPenyakit].size; j++){
+            if(m->buffer[idxPenyakit].obat[j].urutanMinum < m->buffer[idxPenyakit].obat[IMin].urutanMinum){
                 IMin = j;
             }
         }
 
-        ObatPenyakit temp = m->buffer[idPenyakit].obat[i];
-        m->buffer[idPenyakit].obat[i] = m->buffer[idPenyakit].obat[IMin];
-        m->buffer[idPenyakit].obat[IMin] = temp;
+        ObatPenyakit temp = m->buffer[idxPenyakit].obat[i];
+        m->buffer[idxPenyakit].obat[i] = m->buffer[idxPenyakit].obat[IMin];
+        m->buffer[idxPenyakit].obat[IMin] = temp;
     }
 }
 
 void setObatPenyakit(MapObatPenyakit *m, KeyType idPenyakit, ElType idObat, ElType urutanMinum){
-    int keyIdx = findIdxPenyakit(*m, idPenyakit);
+    int keyIdx = findIdxObatPenyakit(*m, idPenyakit);
     int idxObat = IDX_UNDEF;
 
     if (keyIdx != IDX_UNDEF) {
@@ -101,7 +110,7 @@ void unsetObatPenyakit(MapObatPenyakit *m, KeyType idPenyakit){
 
 }
 
-int findIdxPenyakit(MapObatPenyakit m, KeyType idPenyakit){
+int findIdxObatPenyakit(MapObatPenyakit m, KeyType idPenyakit){
     boolean found = false;
     int idxKey = IDX_UNDEF;
     for(int i = 0; i < m.nEff; i++){
@@ -124,11 +133,13 @@ boolean isMapFull(MapObatPenyakit m){
 }
 
 boolean isMapObatPenyakitEmpty(MapObatPenyakit m, KeyType idPenyakit){
-    return (m.buffer[idPenyakit].size == 0);
+    int idxPenyakit = findIdxObatPenyakit(m, idPenyakit);
+    return (m.buffer[idxPenyakit].size == 0);
 }
 
 boolean isMapObatPenyakitFull(MapObatPenyakit m, KeyType idPenyakit){
-    return (m.buffer[idPenyakit].size == OBAT_CAPACITY);
+    int idxPenyakit = findIdxObatPenyakit(m, idPenyakit);
+    return (m.buffer[idxPenyakit].size == OBAT_CAPACITY);
 }
 
 void printMap(MapObatPenyakit m) {
