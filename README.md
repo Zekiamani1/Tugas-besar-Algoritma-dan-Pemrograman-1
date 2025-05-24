@@ -1,5 +1,3 @@
-# IF1210-Tubes-01
-
 How to use:
 
 because currently the program mainly tested and build on windows, so on the meantime please use gcc on windows. we will upadate this shortly so it can use makefile on linux
