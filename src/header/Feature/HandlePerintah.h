@@ -6,6 +6,9 @@
 #include "manajerial.h"
 #include "AntrianSaya.h"
 #include "DaftarCheckup.h"
+#include "minum.h"
+#include "fiturDokter.h"
+
 
 
 void command();

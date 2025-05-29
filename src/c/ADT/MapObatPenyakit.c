@@ -1,7 +1,6 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include "MapObatPenyakit.h"
-#include "Boolean.h"
+
+#include "../../header/ADT/MapObatPenyakit.h"
+
 
 void CreateMapObatPenyakit(MapObatPenyakit *m, int capacity){
     m->buffer = (MapEntry *) malloc(capacity * sizeof(MapEntry));
@@ -19,34 +18,37 @@ void dealocateMapObatPenyakit(MapObatPenyakit *m){
 int lengthObatPenyakit(MapObatPenyakit m, KeyType idPenyakit){
     int idxPenyakit = findIdxObatPenyakit(m, idPenyakit);
     if (idxPenyakit == IDX_UNDEF) return 0;
-    return m->buffer[idxPenyakit].size;
+    return m.buffer[idxPenyakit].size;
 }
 
 void sortUrutanObat(MapObatPenyakit *m, KeyType idPenyakit){
-    int idxPenyakit = findIdxObatPenyakit(m, idPenyakit);
-
+    int idxPenyakit = findIdxObatPenyakit(*m, idPenyakit);
     if(isMapEmpty(*m) || isMapObatPenyakitEmpty(*m, idPenyakit)){
+        
         return;
     }
-
+     
     for(int i = 0; i < m->buffer[idxPenyakit].size - 1; i++){
         int IMin = i;
+        
         for(int j = i+1; j < m->buffer[idxPenyakit].size; j++){
+            // printf("%d ",j);
             if(m->buffer[idxPenyakit].obat[j].urutanMinum < m->buffer[idxPenyakit].obat[IMin].urutanMinum){
                 IMin = j;
             }
         }
-
+        
         ObatPenyakit temp = m->buffer[idxPenyakit].obat[i];
         m->buffer[idxPenyakit].obat[i] = m->buffer[idxPenyakit].obat[IMin];
         m->buffer[idxPenyakit].obat[IMin] = temp;
+        
     }
+    
 }
 
 void setObatPenyakit(MapObatPenyakit *m, KeyType idPenyakit, ElType idObat, ElType urutanMinum){
     int keyIdx = findIdxObatPenyakit(*m, idPenyakit);
     int idxObat = IDX_UNDEF;
-
     if (keyIdx != IDX_UNDEF) {
         for (int i = 0; i < m->buffer[keyIdx].size; i++) {
             if (m->buffer[keyIdx].obat[i].idObat == idObat) {
@@ -54,7 +56,7 @@ void setObatPenyakit(MapObatPenyakit *m, KeyType idPenyakit, ElType idObat, ElTy
                 break;
             }
         }
-
+        
         if (idxObat != -1) {
             // Update urutan minum jika idObat sudah ada
             m->buffer[keyIdx].obat[idxObat].urutanMinum = urutanMinum;
@@ -82,14 +84,9 @@ void setObatPenyakit(MapObatPenyakit *m, KeyType idPenyakit, ElType idObat, ElTy
         m->nEff += 1;
     }
 
-    int idxSort = IDX_UNDEF;
-    if(keyIdx != IDX_UNDEF){
-        idxSort = keyIdx;
-    }
-    else{
-        idxSort = m->nEff - 1;
-    } 
-    sortUrutanObat(m, idxSort);
+    
+    sortUrutanObat(m, idPenyakit);
+    
 }
 
 void unsetObatPenyakit(MapObatPenyakit *m, KeyType idPenyakit){

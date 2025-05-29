@@ -1,8 +1,9 @@
 #ifndef _MAPOBATPENYAKIT_H
 #define _MAPOBATPENYAKIT_H
 
-#include "Boolean.h" 
-
+#include "../Feature/boolean.h" 
+#include <stdio.h>
+#include <stdlib.h>
 /* Kamus Umum */
 #define IDX_MIN 0       /* Indeks minimum array fisik */
 #define IDX_UNDEF -1    /* Indeks tak terdefinisi*/

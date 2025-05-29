@@ -1,7 +1,10 @@
 #ifndef _MAPOBAT_H
 #define _MAPOBAT_H
 
-#include "Boolean.h" 
+#include "../Feature/boolean.h" 
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 /* Kamus Umum */
 #define IDX_MIN 0       /* Indeks minimum array fisik */

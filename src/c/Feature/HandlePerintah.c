@@ -1,6 +1,6 @@
 #include "../../header/Feature/HandlePerintah.h"
 extern boolean islogin;
-extern user sessioncontext;
+extern user *sessioncontext;
 extern ListDin listuser;
 extern Matrix denah;
 void command(){
@@ -21,25 +21,51 @@ void command(){
         {
             int row=UbahKodeRuangKeIdxRow(&input[14]);
             int col = UbahKodeRuangKeIdxCol(&input[14]);
-            printf("%c%c %d %d",input[14],input[15],row,col);
-            PrintRuang(denah.data[row][col]);//<<<<<
+            PrintRuang(denah.data[row][col]);
         }
-        if(!stricmp(sessioncontext.role,"pasien")){
+
+        if(!stricmp(sessioncontext->role,"pasien")){
             //isi dengan function spesifik untuk pasien
             if (!strcmpi(input,"help")){
                 menu("pasien");
             }else if (!strcmpi(input,"ANTRIAN")){
-                antrian_saya(&denah,sessioncontext.id);
+                antrian_saya(&denah,sessioncontext->id);
             }else if (!strcmpi(input,"Daftar_Checkup")){
-                daftar_checkup(&denah,&sessioncontext);
+                daftar_checkup(&denah,sessioncontext);
+            
+            }else if (!strcmpi(input,"MINUM_OBAT")){
+                minumobat(sessioncontext);
+            }else if (!strcmpi(input,"PENAWAR")){
+                minumpenawar(sessioncontext);
+            }else if (!strcmpi(input,"PULANGDOK")){
+                boolean pulang=pulangdok(sessioncontext);
+                if(pulang){
+                    printf("silahkan pulang\n");
+                    int row,col;
+                    findPatientPositionOnMatrix(&denah,sessioncontext->id,&row,&col);
+                    dequeue(&(denah.data[row][col].antrian));
+                    PrintSemuaAntrian(&denah);
+                } else{
+                    printf("lu minum aja ga betul -_-\n");
+                }
             }
-        }else if(!stricmp(sessioncontext.role,"dokter")){
-            //isi dengan function spesifik untuk dokter
+
+        }else if(!stricmp(sessioncontext->role,"dokter")){
+            char *room=CariKodeDariDokter(&denah,sessioncontext->username);
+            int row=UbahKodeRuangKeIdxRow(room);
+            int col= UbahKodeRuangKeIdxCol(room);
+            ruang currentRoom=denah.data[row][col];
             if (!strcmpi(input,"help")){
                 menu("dokter");
+            }else if (!strcmpi(input,"DIAGNOSIS")){
+                user *pasien=peekQueue(&currentRoom.antrian);
+                DIAGNOSIS(pasien);
+            }else if (!strcmpi(input,"NGOBATIN")){
+                user *pasien=peekQueue(&currentRoom.antrian);
+                NGOBATIN(pasien);
             }
         }
-        else if(!stricmp(sessioncontext.role,"manager")){
+        else if(!stricmp(sessioncontext->role,"manager")){
             if (!strnicmp(input,"lihat",5))
             {
                 LihatUser(&input[5]);
@@ -71,8 +97,7 @@ void command(){
                 }
             } 
         }
-    }
-    else{
+    }else{
         printf("login dulu\n");
         scanf("%s",input);
         if (!strcmpi(input,"login"))

@@ -1,6 +1,6 @@
 #include <string.h>
-#include "penyakit.h"
 
+#include "../../header/ADT/penyakit.h"
 void penyakitcopy(penyakit pIn, penyakit *pOut){
     pOut->id_penyakit=pIn.id_penyakit;
     strcpy(pOut->nama_penyakit,pIn.nama_penyakit);
@@ -22,8 +22,6 @@ void penyakitcopy(penyakit pIn, penyakit *pOut){
     pOut->tinggi_badan_max=pIn.tinggi_badan_max;
     pOut->kadar_kolesterol_min=pIn.kadar_kolesterol_min;
     pOut->kadar_kolesterol_max=pIn.kadar_kolesterol_max;
-    pOut->kadar_kolesterol_ldl_min=pIn.kadar_kolesterol_ldl_min;
-    pOut->kadar_kolesterol_ldl_max=pIn.kadar_kolesterol_ldl_max;
     pOut->trombosit_min=pIn.trombosit_min;
     pOut->trombosit_max=pIn.trombosit_max;
 }
@@ -49,8 +47,6 @@ void createPenyakit(penyakit *p){
     p->tinggi_badan_max=0;
     p->kadar_kolesterol_min=0;
     p->kadar_kolesterol_max=0;
-    p->kadar_kolesterol_ldl_min=0;
-    p->kadar_kolesterol_ldl_max=0;
     p->trombosit_min=0;
     p->trombosit_max=0;
 }

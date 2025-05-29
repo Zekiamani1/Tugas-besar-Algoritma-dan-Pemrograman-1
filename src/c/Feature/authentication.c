@@ -1,6 +1,6 @@
 #include "../../header/Feature/authentication.h"
 boolean islogin=false;
-user sessioncontext;
+user *sessioncontext;
 extern ListDin listuser;
 void regis(){
     //tinggal validasi
@@ -31,7 +31,7 @@ void login(){
     if(idx!=IDX_UNDEF){
         if(!strcmp(ELMT(listuser,idx).password,pass)){
             islogin=true;
-            usercopy(ELMT(listuser,idx),&sessioncontext);
+            sessioncontext=&ELMT(listuser,idx);
         }
         else{
             islogin=false;

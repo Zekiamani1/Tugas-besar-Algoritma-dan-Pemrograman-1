@@ -1,8 +1,10 @@
 #ifndef _MAPPENYAKIT_H
 #define _MAPPENYAKIT_H
-
-#include "Boolean.h" 
 #include "penyakit.h"
+#include "../Feature/boolean.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 /* Kamus Umum */
 #define IDX_MIN 0       /* Indeks minimum array fisik */

@@ -16,7 +16,7 @@ void CreateMatrixDenah(Matrix *denah, int rows, int cols,int kapasitas);
 void DeallocateMatrixDenah(Matrix *denah);
 //deallocate sebuah Matrix denah
 
-char *CariKodeDariDokter(Matrix denah,char NamaDokter[]);
+char *CariKodeDariDokter(Matrix *denah,char NamaDokter[]);
 //cari kode ruangan berdasarkan input nama user
 //output: mengembalikan string kode ruangan yg sesuai
 //catatan, untuk mengecek username dokter gunakan dokter.username, ini berisikan string nama dari dokter tersebut.
@@ -27,4 +27,3 @@ void PrintSemuaAntrian(Matrix *denah);
 //menampilan denah dan semua antrian pada setiap ruangan sesuai spesifikasi tubes
 void findPatientPositionOnMatrix(Matrix *denah, int currentUserId, int *row, int *col);
 #endif
-

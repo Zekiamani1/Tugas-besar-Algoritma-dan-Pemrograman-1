@@ -1,9 +1,7 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include "MapPenyakit.h" 
-#include "penyakit.h"
-#include "Boolean.h"
+
+
+
+#include "../../header/ADT/MapPenyakit.h"
 
 void CreateMapPenyakit(MapPenyakit *m, int capacity){
     m->buffer = (penyakit *) malloc(capacity * sizeof(penyakit));

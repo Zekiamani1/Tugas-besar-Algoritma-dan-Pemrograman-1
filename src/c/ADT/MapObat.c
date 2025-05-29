@@ -1,8 +1,5 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include "MapObat.h"
-#include "Boolean.h"
+
+#include "../../header/ADT/MapObat.h"
 
 void CreateMapObat(MapObat *m, int capacity){
     m->buffer = (ObatEntry *) malloc(capacity * sizeof(ObatEntry));

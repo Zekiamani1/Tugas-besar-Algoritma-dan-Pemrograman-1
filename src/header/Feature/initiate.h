@@ -4,13 +4,10 @@
 #include "../ADT/user.h"
 #include "util.h"
 #include "../ADT/matrix.h"
-#include "MapObatPenyakit.h"
-#include "MapObat.h"
-#include "MapPenyakit.h"
-#include "penyakit.h"
-#include "../ADT/listdinuser.h"
-#include "../ADT/user.h"
-#include "../ADT/matrix.h"
+#include "../ADT/MapObatPenyakit.h"
+#include "../ADT/MapObat.h"
+#include "../ADT/MapPenyakit.h"
+#include "../ADT/penyakit.h"
 
 void LoadObatPenyakitToMapObatPenyakit();
 //proses:me-load semua data obat penyakit yang ada dalam file csv kedalam map obat penyakit

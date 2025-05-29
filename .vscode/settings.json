@@ -1,5 +1,19 @@
 {
     "files.associations": {
-        "queue.h": "c"
+        "queue.h": "c",
+        "fiturdokter.h": "c",
+        "mappenyakit.h": "c",
+        "mapobat.h": "c",
+        "boolean.h": "c",
+        "user.h": "c",
+        "stack.h": "c",
+        "minum.h": "c",
+        "mapobatpenyakit.h": "c",
+        "stdio.h": "c",
+        "penyakit.h": "c",
+        "matrix.h": "c",
+        "handleperintah.h": "c",
+        "authentication.h": "c",
+        "antriansaya.h": "c"
     }
 }

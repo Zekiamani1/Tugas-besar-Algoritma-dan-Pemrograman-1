@@ -2,6 +2,10 @@
 #define _USER_H
 #define max_usn 100
 #include "../Feature/boolean.h"
+#include "stack.h"
+#include "MapObat.h"
+#include "MapObatPenyakit.h"
+#include "MapPenyakit.h"
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -23,9 +27,11 @@ typedef struct
     float berat_badan;
     int tinggi_badan;
     int kadar_kolesterol;
-    int kadar_kolesterol_ldl;
     int trombosit;
     char spesialisasi[max_usn];
+    Stack perut;
+    int obat[999];
+    int neffObat;
 } user;
 
 void createUser(user *u);

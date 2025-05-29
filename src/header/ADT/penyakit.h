@@ -29,8 +29,6 @@ typedef struct
     int tinggi_badan_max;
     int kadar_kolesterol_min;
     int kadar_kolesterol_max;
-    int kadar_kolesterol_ldl_min;
-    int kadar_kolesterol_ldl_max;
     int trombosit_min;
     int trombosit_max;
 } penyakit;

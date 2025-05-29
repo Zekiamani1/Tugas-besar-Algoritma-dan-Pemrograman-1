@@ -12,7 +12,7 @@ boolean isQueueEmpty(QueueDokter* q) {
     return q->front == NULL;
 }
 
-void enqueue(QueueDokter* q, user data) {
+void enqueue(QueueDokter* q, user *data) {
     AntrianNode* newNode = (AntrianNode*)malloc(sizeof(AntrianNode));
     if (!newNode) {
         printf("Gagal alokasi memori untuk antrian baru\n");
@@ -31,14 +31,13 @@ void enqueue(QueueDokter* q, user data) {
     q->size++;
 }
 
-user dequeue(QueueDokter* q) {
+user *dequeue(QueueDokter* q) {
     if (isQueueEmpty(q)) {
-        user emptyData = {0};
-        return emptyData;
+        return 0;
     }
     
     AntrianNode* temp = q->front;
-    user data = temp->data_pasien;
+    user *data = temp->data_pasien;
     
     q->front = q->front->next;
     if (q->front == NULL) {
@@ -54,10 +53,9 @@ int queueSize(QueueDokter* q) {
     return q->size;
 }
 
-user peekQueue(QueueDokter* q) {
+user *peekQueue(QueueDokter* q) {
     if (isQueueEmpty(q)) {
-        user emptyData = {0};
-        return emptyData;
+        return 0;
     }
     return q->front->data_pasien;
 }
@@ -71,7 +69,7 @@ int findPatientPosition(QueueDokter* q, int id_pasien) {
     int position = 1;
     
     while (current != NULL) {
-        if (current->data_pasien.id== id_pasien) {
+        if (current->data_pasien->id== id_pasien) {
             return position;
         }
         current = current->next;
@@ -84,7 +82,7 @@ int findPatientPosition(QueueDokter* q, int id_pasien) {
 void printQueue(QueueDokter *q){
     AntrianNode* current = q->front;
     for(int i=0; i < q->size; i++){
-        printf("    %d. %s\n", i+1, current->data_pasien.username);
+        printf("    %d. %s\n", i+1, current->data_pasien->username);
         current = current->next;
     }
 }
