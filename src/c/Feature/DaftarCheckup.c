@@ -68,11 +68,7 @@ void inputMedicalData(user *pasien) {
         scanf("%d", &(pasien->kadar_kolesterol));
     } while (!validatePositiveNumber(pasien->kadar_kolesterol, "Kadar kolesterol"));
     
-    do {
-        printf("Kadar Kolesterol LDL (mg/dL): ");
-        scanf("%d", &(pasien->kadar_kolesterol_ldl));
-    } while (!validatePositiveNumber(pasien->kadar_kolesterol_ldl, "Kadar kolesterol LDL"));
-    
+
     do {
         printf("Trombosit (ribu/μL): ");
         scanf("%d", &(pasien->trombosit));
@@ -126,7 +122,7 @@ void daftar_checkup(Matrix *dokterList, user *currentUser) {//input di ubah jadi
             }
         }
     }
-    enqueue(&(dokterList->data[row][col].antrian), *currentUser);
+    enqueue(&(dokterList->data[row][col].antrian), currentUser);
     
     printf("\nPendaftaran check-up berhasil!\n");
     printf("Anda terdaftar pada antrian %s di ruangan %s.\n", 

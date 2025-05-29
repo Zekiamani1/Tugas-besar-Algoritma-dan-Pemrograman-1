@@ -15,14 +15,15 @@ void DeallocateMatrixDenah(Matrix *denah){
     free(denah->data);
 }
 
-char *CariKodeDariDokter(Matrix denah,char NamaDokter[]){
-    for(int i=0; i<denah.rows; i++){
-        for(int j=0; j<denah.cols; j++){
-            if(strcmp(NamaDokter, denah.data[i][j].dokter.username) == 0){
+char *CariKodeDariDokter(Matrix *denah,char NamaDokter[]){
+    for(int i=0; i<denah->rows; i++){
+        for(int j=0; j<denah->cols; j++){
+            if(strcmp(NamaDokter, denah->data[i][j].dokter.username) == 0){
                 return UbahIdxKeKodeRuang(i,j);
             }
         }
     }
+    return "None";
 }
 
 void PrintDenah(Matrix *denah){

@@ -47,7 +47,7 @@ void LihatUser(char role[]){
     }
     for (int i = 0; i < listUserLength(temp); i++)
     {
-        printf("%d %s %s %s %s %f %d %d %d %f %d %f %d %d %d %d\n",ELMT(temp,i).id, ELMT(temp,i).username, ELMT(temp,i).password,ELMT(temp,i).role,ELMT(temp,i).riwayat_penyakit,ELMT(temp,i).suhu_tubuh,ELMT(temp,i).tekanan_darah_sistolik,ELMT(temp,i).tekanan_darah_diastolik,ELMT(temp,i).detak_jantung,ELMT(temp,i).saturasi_oksigen,ELMT(temp,i).kadar_gula_darah,ELMT(temp,i).berat_badan,ELMT(temp,i).tinggi_badan,ELMT(temp,i).kadar_kolesterol,ELMT(temp,i).kadar_kolesterol_ldl,ELMT(temp,i).trombosit);
+        printf("%d %s %s %s %s %f %d %d %d %f %d %f %d %d %d %d\n",ELMT(temp,i).id, ELMT(temp,i).username, ELMT(temp,i).password,ELMT(temp,i).role,ELMT(temp,i).riwayat_penyakit,ELMT(temp,i).suhu_tubuh,ELMT(temp,i).tekanan_darah_sistolik,ELMT(temp,i).tekanan_darah_diastolik,ELMT(temp,i).detak_jantung,ELMT(temp,i).saturasi_oksigen,ELMT(temp,i).kadar_gula_darah,ELMT(temp,i).berat_badan,ELMT(temp,i).tinggi_badan,ELMT(temp,i).kadar_kolesterol,ELMT(temp,i).trombosit);
     }
     dealocateListUser(&temp);
 }
