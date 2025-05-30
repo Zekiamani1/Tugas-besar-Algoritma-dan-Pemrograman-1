@@ -35,7 +35,6 @@ void DIAGNOSIS(user *pasien){
     boolean found = false;
     int i = 1;
     int idxPenyakit;
-    printf("%d %d %d",pasien->trombosit, mappenyakit.buffer[i].trombosit_min, mappenyakit.buffer[i].trombosit_max);
     while(i < mappenyakit.nEff && !(found)){
         if (pasien->suhu_tubuh >= mappenyakit.buffer[i].suhu_tubuh_min && pasien->suhu_tubuh <= mappenyakit.buffer[i].suhu_tubuh_max &&
             pasien->tekanan_darah_sistolik >= mappenyakit.buffer[i].tekanan_darah_sistolik_min && pasien->tekanan_darah_sistolik <= mappenyakit.buffer[i].tekanan_darah_sistolik_max &&
@@ -56,12 +55,12 @@ void DIAGNOSIS(user *pasien){
     }
 
     if (found){
-        printf("%s terdiagnosa penyakit %s\n", pasien->username, mappenyakit.buffer[idxPenyakit].nama_penyakit);
+        printf("\n%s terdiagnosa penyakit %s\n", pasien->username, mappenyakit.buffer[idxPenyakit].nama_penyakit);
         strcpy(pasien->riwayat_penyakit,mappenyakit.buffer[idxPenyakit].nama_penyakit);
         
     }
     else {
-        printf("%s tidak terdiagnosis penyakit apapun!\n");
+        printf("\n%s tidak terdiagnosis penyakit apapun!\n",pasien->username);
         strcpy(pasien->riwayat_penyakit,"none");
     }
 }

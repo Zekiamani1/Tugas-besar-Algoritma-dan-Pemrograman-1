@@ -61,3 +61,17 @@ char* RLE(char* src)
     return encoded;
 }
 
+char* to_lowercase(const char* str) {
+    char* lower = strdup(str);
+    for (int i = 0; lower[i]; i++) {
+        lower[i] = tolower(lower[i]);
+    }
+    return lower;
+}
+
+int strcmpci(char *str1,char *str2){
+    return strcmp(to_lowercase(str1),to_lowercase(str2));
+}
+int strncmpci(char *str1,char *str2,int n){
+    return strncmp(to_lowercase(str1),to_lowercase(str2),n);
+}

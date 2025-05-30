@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include "user.h"
+#include "../Feature/util.h"
 /*  Kamus Umum */
 #define IDX_MIN 0
 /* Indeks minimum list */

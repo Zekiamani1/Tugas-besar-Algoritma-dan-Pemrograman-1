@@ -12,9 +12,19 @@ void minumobat(user *pasien){
         }
     printf("mau minum obat yang mana\n");
     scanf("%d", &urutan);
-    push(&pasien->perut,pasien->obat[urutan-1]);
-    printMapObat(mapobat,pasien->obat[urutan-1]);
-    printf(" telah diminum\n");
+    if(urutan < pasien->neffObat + 1 ){
+        push(&pasien->perut,pasien->obat[urutan-1]);
+        printMapObat(mapobat,pasien->obat[urutan-1]);
+        for (int i = urutan-1; i < pasien->neffObat; i++)
+        {
+            pasien->obat[i]=pasien->obat[i+1];
+        }
+        pasien->neffObat--;
+        printf(" telah diminum\n");
+
+    } else{
+        printf("tidak ada pilihan tersebut\n");
+    }
 }
 void minumpenawar(user *pasien){
     int obat;

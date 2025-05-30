@@ -8,6 +8,7 @@
 #include "../ADT/MapObat.h"
 #include "../ADT/MapPenyakit.h"
 #include "../ADT/penyakit.h"
+#include "../ADT/ADT-SET.h"
 
 void LoadObatPenyakitToMapObatPenyakit();
 //proses:me-load semua data obat penyakit yang ada dalam file csv kedalam map obat penyakit
@@ -30,5 +31,7 @@ void LoadUserToListdin();
 //I.S. list user belum terdefinisi
 //F.S list user terdefinisi dan berisikan semua user yg ada dalam file csv
 void loadDenah();
+void loadUsername();
+void save();
 void initiate();
 #endif
