@@ -1,6 +1,8 @@
 #ifndef _MANAJERIAL_H
 #define _MANAJERIAL_H
 #include "initiate.h"
+#include "../ADT/ADT-SET.h"
+#include "util.h"
 void TambahDokter();
 //proses: menambahkan user baru dengan role dokter ke dalam list user
 //I.S username dari user baru belum ada di list user

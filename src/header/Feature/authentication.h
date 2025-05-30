@@ -3,6 +3,8 @@
 #include "../ADT/listdinuser.h"
 #include "../ADT/user.h"
 #include "initiate.h"
+#include "../ADT/ADT-SET.h"
+#include "util.h"
 void regis();
 //Proses: menambahkan user baru kedalam list user, dengan mengecek apakah username yg diinputkan unik.
 //F.S ditambahkan user baru pada list user

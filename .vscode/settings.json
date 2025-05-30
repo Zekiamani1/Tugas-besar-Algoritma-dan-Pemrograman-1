@@ -14,6 +14,10 @@
         "matrix.h": "c",
         "handleperintah.h": "c",
         "authentication.h": "c",
-        "antriansaya.h": "c"
+        "antriansaya.h": "c",
+        "uniqueusername.h": "c",
+        "adt-set.h": "c",
+        "initiate.h": "c",
+        "listdinuser.h": "c"
     }
 }

@@ -1,6 +1,8 @@
 #include "../../header/Feature/manajerial.h"
 extern ListDin listuser;
+extern Set *usernames;
 void TambahDokter(){
+    printf("\n====================Tambah Dokter====================\n");
     user userbaru;
     createUser(&userbaru);
     char usn[max_usn];
@@ -8,19 +10,23 @@ void TambahDokter(){
     char spesialisasi[max_usn];
     printf("username: ");
     scanf("%s",usn);
-    printf("password: ");
-    scanf("%s",pass);
-    printf("spesialisasi: ");
-    scanf("%s",spesialisasi);
-    userbaru.id=listUserLength(listuser);
-    strcpy(userbaru.username,usn);
-    strcpy(userbaru.password,pass);
-    strcpy(userbaru.role,"dokter");
-    strcpy(userbaru.spesialisasi,spesialisasi);
-    printf("\n\n");
-    ListDinUser_sort(&listuser,1);
-    userbaru.id=ELMT(listuser,ListDinUser_getLastIdx(listuser)).id + 1;
-    ListDinUser_insertLast(&listuser,userbaru);
+    while(SetContains(usernames,usn) && strcmpci(usn,"tidak")){
+        printf("username ini telah digunakan\ntolong gunakan username lain atau ketikkan 'tidak' jika ingin kembali ke menum utama\nusername: ");
+        scanf("%s",usn);
+    } if (strcmpci(usn,"tidak")){
+        printf("password: ");
+        scanf("%s",pass);
+        userbaru.id=listUserLength(listuser);
+        strcpy(userbaru.username,usn);
+        strcpy(userbaru.password,pass);
+        strcpy(userbaru.role,"dokter");
+        strcpy(userbaru.spesialisasi,spesialisasi);
+        printf("\n\n");
+        ListDinUser_sort(&listuser,1);
+        userbaru.id=ELMT(listuser,ListDinUser_getLastIdx(listuser)).id + 1;
+        ListDinUser_insertLast(&listuser,userbaru);
+        SetAdd(usernames,usn);
+    }   
 }
 void LihatUser(char role[]){
     ListDin temp;
@@ -30,7 +36,7 @@ void LihatUser(char role[]){
         CreateListDinUser(&temp,CAPACITY(listuser));
         for (int i = 0; i < listUserLength(listuser); i++)
         {
-            if(!(strcmpi(ELMT(listuser,i).role,role))){
+            if(!(strcmpci(ELMT(listuser,i).role,role))){
                 ListDinUser_insertLast(&temp,ELMT(listuser,i));
             }
         }
@@ -45,10 +51,7 @@ void LihatUser(char role[]){
     }else{
         ListDinUser_sortl(&temp,urutan);
     }
-    for (int i = 0; i < listUserLength(temp); i++)
-    {
-        printf("%d %s %s %s %s %f %d %d %d %f %d %f %d %d %d %d\n",ELMT(temp,i).id, ELMT(temp,i).username, ELMT(temp,i).password,ELMT(temp,i).role,ELMT(temp,i).riwayat_penyakit,ELMT(temp,i).suhu_tubuh,ELMT(temp,i).tekanan_darah_sistolik,ELMT(temp,i).tekanan_darah_diastolik,ELMT(temp,i).detak_jantung,ELMT(temp,i).saturasi_oksigen,ELMT(temp,i).kadar_gula_darah,ELMT(temp,i).berat_badan,ELMT(temp,i).tinggi_badan,ELMT(temp,i).kadar_kolesterol,ELMT(temp,i).trombosit);
-    }
+    printlist(temp);
     dealocateListUser(&temp);
 }
 void CariUser(char role[]){
@@ -60,13 +63,12 @@ void CariUser(char role[]){
     }else{
         for (int i = 0; i < listUserLength(listuser); i++)
         {
-            if(!(strcmpi(ELMT(listuser,i).role,role))){
+            if(!(strcmpci(ELMT(listuser,i).role,role))){
                 ListDinUser_insertLast(&temp,ELMT(listuser,i));
             }
         }
     }
-    printlist(temp);
-    printf("cari berdasarkan apa?\n1. ID\n 2. Nama\n");
+    printf("cari berdasarkan apa?\n1. ID\n2. Nama\n");
     if(!(strcmp(role,"pasien"))){
         printf("3. penyakit\n");
     }
@@ -98,7 +100,7 @@ void CariUser(char role[]){
         scanf("%s", penyakit);
         for (int i = 0; i < listUserLength(temp); i++)
         {
-            if(!(strcmpi(ELMT(temp,i).riwayat_penyakit,penyakit))){
+            if(!(strcmpci(ELMT(temp,i).riwayat_penyakit,penyakit))){
                 ListDinUser_insertLast(&hasil,ELMT(temp,i));
             }
         }

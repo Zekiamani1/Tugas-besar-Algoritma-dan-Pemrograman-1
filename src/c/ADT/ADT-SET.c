@@ -1,18 +1,11 @@
-#include "ADT-SET.h"
+#include "../../header/ADT/ADT-SET.h"
 #include <stdlib.h>
 #include <string.h>
-#include <ctype.h>
+
 
 #define INITIAL_CAPACITY 10
 
-// Convert string to lowercase
-static char* to_lowercase(const char* str) {
-    char* lower = strdup(str);
-    for (int i = 0; lower[i]; i++) {
-        lower[i] = tolower(lower[i]);
-    }
-    return lower;
-}
+
 
 Set* SetInit() {
     Set* set = malloc(sizeof(Set));
@@ -22,7 +15,7 @@ Set* SetInit() {
     return set;
 }
 
-bool SetAdd(Set* set, const char* username) {
+boolean SetAdd(Set* set, const char* username) {
     char* lower = to_lowercase(username);
     
     // Check for duplicates
@@ -44,7 +37,7 @@ bool SetAdd(Set* set, const char* username) {
     return true;
 }
 
-bool SetContains(Set* set, const char* username) {
+boolean SetContains(Set* set, const char* username) {
     char* lower = to_lowercase(username);
     
     for (int i = 0; i < set->size; i++) {

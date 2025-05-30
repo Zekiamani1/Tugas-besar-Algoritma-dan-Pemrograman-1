@@ -2,25 +2,34 @@
 boolean islogin=false;
 user *sessioncontext;
 extern ListDin listuser;
+extern Set *usernames;
 void regis(){
-    //tinggal validasi
+    printf("\n====================Registrasi====================\n");
     user userbaru;
     createUser(&userbaru);
     char usn[max_usn];
     char pass[max_usn];
+    printf("username: ");
     scanf("%s",usn);
-    scanf("%s",pass);
-    userbaru.id=listUserLength(listuser);
-    strcpy(userbaru.username,usn);
-    strcpy(userbaru.password,pass);
-    strcpy(userbaru.role,"pasien");
-    printf("\n\n");
-    ListDinUser_sort(&listuser,1);
-    userbaru.id=ELMT(listuser,ListDinUser_getLastIdx(listuser)).id + 1;
-    ListDinUser_insertLast(&listuser,userbaru);
-    
+    while(SetContains(usernames,usn) && strcmpci(usn,"tidak")){
+        printf("username ini telah digunakan\ntolong gunakan username lain atau ketikkan 'tidak' jika ingin kembali ke menum utama\nusername: ");
+        scanf("%s",usn);
+    } if (strcmpci(usn,"tidak")){
+        printf("password: ");
+        scanf("%s",pass);
+        userbaru.id=listUserLength(listuser);
+        strcpy(userbaru.username,usn);
+        strcpy(userbaru.password,pass);
+        strcpy(userbaru.role,"pasien");
+        printf("\n\n");
+        ListDinUser_sort(&listuser,1);
+        userbaru.id=ELMT(listuser,ListDinUser_getLastIdx(listuser)).id + 1;
+        ListDinUser_insertLast(&listuser,userbaru);
+        SetAdd(usernames,usn);
+    } 
 }
 void login(){
+    printf("\n====================Login====================\n");
     char usn[max_usn];
     char pass[max_usn];
     printf("username: ");
@@ -32,18 +41,18 @@ void login(){
         if(!strcmp(ELMT(listuser,idx).password,pass)){
             islogin=true;
             sessioncontext=&ELMT(listuser,idx);
+            return;
         }
-        else{
-            islogin=false;
-        }
-    } else{
-        islogin=false;
+        printf("password salah\n");
     }
+    printf("username tidak ditemukan\n");
 }
 void logout(){
     islogin=false;
+    printf("berhasil logout\nsampai jumpa %s\n",sessioncontext->username);
 }
 void LupaPassword(){
+        printf("\n====================Lupa Password====================\n");
     char username[max_usn];
     scanf("%s",username);
     int idx=ListDinUser_indexFromName(listuser,username);
@@ -51,7 +60,7 @@ void LupaPassword(){
         char kode[(strlen(username)* 2 )];
         char *encode=RLE(ELMT(listuser,idx).username);
         scanf("%s",kode);
-        if(!(strcmpi(kode,encode))){
+        if(!(strcmpci(kode,encode))){
             printf("Halo, %s silahkan daftarkan ulang password anda:",ELMT(listuser,idx).username);
             char pass[max_usn];
             scanf("%s",pass);

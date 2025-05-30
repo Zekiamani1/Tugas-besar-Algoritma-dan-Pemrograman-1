@@ -79,7 +79,7 @@ IdxType ListDinUser_indexFromId(ListDin l, int val){
 IdxType ListDinUser_indexFromName(ListDin l, char name[]){
         for (int i = 0; i < listUserLength(l); i++)
         {
-            if (!(strcmpi(ELMT(l,i).username,name)))
+            if (!(strcmpci(ELMT(l,i).username,name)))
             {
                 return i;
             }
@@ -100,7 +100,7 @@ void ListDinUser_sortl(ListDin *l, boolean asc){
     if(asc==1){    
         for (int i = 0; i < listUserLength(*l); ++i) {
             for (int j = i + 1; j < listUserLength(*l); ++j) {
-                if (strcmpi(ELMT(*l,i).username, ELMT(*l,j).username) > 0) {
+                if (strcmpci(ELMT(*l,i).username, ELMT(*l,j).username) > 0) {
                     usercopy(ELMT(*l,i),&temp);
                     usercopy(ELMT(*l,j),&ELMT(*l,i));
                     usercopy(temp,&ELMT(*l,j));
@@ -110,7 +110,7 @@ void ListDinUser_sortl(ListDin *l, boolean asc){
     } else{
         for (int i = 0; i < listUserLength(*l); ++i) {
             for (int j = i + 1; j < listUserLength(*l); ++j) {
-                if (strcmpi(ELMT(*l,i).username, ELMT(*l,j).username) < 0) {
+                if (strcmpci(ELMT(*l,i).username, ELMT(*l,j).username) < 0) {
                     usercopy(ELMT(*l,i),&temp);
                     usercopy(ELMT(*l,j),&ELMT(*l,i));
                     usercopy(temp,&ELMT(*l,j));
@@ -169,9 +169,12 @@ void ListDinUser_deleteLast(ListDin *l, user *val){
     NEFF(*l)-=1;
 }
 void printlist(ListDin l){
+    printf("ID\t|Nama                 \t|Role                    \t|Penyakit                       \n");
+    printf("-----------------------------------------------------------------------------------\n");
     for (int i = 0; i < listUserLength(l); i++)
     {
-        printf("%d %s %s %s %s %f %d %d %d %f %d %f %d %d %d %d\n",ELMT(l,i).id, ELMT(l,i).username, ELMT(l,i).password,ELMT(l,i).role,ELMT(l,i).riwayat_penyakit,ELMT(l,i).suhu_tubuh,ELMT(l,i).tekanan_darah_sistolik,ELMT(l,i).tekanan_darah_diastolik,ELMT(l,i).detak_jantung,ELMT(l,i).saturasi_oksigen,ELMT(l,i).kadar_gula_darah,ELMT(l,i).berat_badan,ELMT(l,i).tinggi_badan,ELMT(l,i).kadar_kolesterol,ELMT(l,i).trombosit);
+        printf("%d\t|%s             \t|%s                    \t|%s                       \n",ELMT(l,i).id, ELMT(l,i).username, ELMT(l,i).role,ELMT(l,i).riwayat_penyakit);
+        printf("-----------------------------------------------------------------------------------\n");
     }
 }
 

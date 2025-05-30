@@ -6,38 +6,39 @@ extern Matrix denah;
 void command(){
     char input[max_usn];
     if (islogin==true){
-        printf("udah login bjir\n");
+        printf("\n=============Hai %s apa yang anda ingin lakukan=============\n",sessioncontext->username);
         scanf("%s",input);
-        if (!strcmpi(input,"logout"))
+        if (!strcmpci(input,"logout"))
         {
             logout();
-        } else if (!strcmpi(input,"exit"))
+        } else if (!strcmpci(input,"exit"))
         {
+            printf("sampai jumpa lagi %s\n", sessioncontext->username);
+            save();
             exit(8);
-        }else if (!strcmpi(input,"lihat_denah"))
+        }else if (!strcmpci(input,"denah"))
         {
             PrintDenah(&denah);
-        }else if (!strnicmp(input,"lihat_ruangan",13))
+        }else if (!strncmpci(input,"ruangan",7))
         {
-            int row=UbahKodeRuangKeIdxRow(&input[14]);
-            int col = UbahKodeRuangKeIdxCol(&input[14]);
+            int row=UbahKodeRuangKeIdxRow(&input[8]);
+            int col = UbahKodeRuangKeIdxCol(&input[8]);
             PrintRuang(denah.data[row][col]);
         }
 
-        if(!stricmp(sessioncontext->role,"pasien")){
-            //isi dengan function spesifik untuk pasien
-            if (!strcmpi(input,"help")){
+        if(!strcmpci(sessioncontext->role,"pasien")){
+            if (!strcmpci(input,"help")){
                 menu("pasien");
-            }else if (!strcmpi(input,"ANTRIAN")){
+            }else if (!strcmpci(input,"ANTRIAN")){
                 antrian_saya(&denah,sessioncontext->id);
-            }else if (!strcmpi(input,"Daftar_Checkup")){
+            }else if (!strcmpci(input,"Daftar_Checkup")){
                 daftar_checkup(&denah,sessioncontext);
             
-            }else if (!strcmpi(input,"MINUM_OBAT")){
+            }else if (!strcmpci(input,"MINUM_OBAT")){
                 minumobat(sessioncontext);
-            }else if (!strcmpi(input,"PENAWAR")){
+            }else if (!strcmpci(input,"PENAWAR")){
                 minumpenawar(sessioncontext);
-            }else if (!strcmpi(input,"PULANGDOK")){
+            }else if (!strcmpci(input,"PULANGDOK")){
                 boolean pulang=pulangdok(sessioncontext);
                 if(pulang){
                     printf("silahkan pulang\n");
@@ -50,35 +51,35 @@ void command(){
                 }
             }
 
-        }else if(!stricmp(sessioncontext->role,"dokter")){
+        }else if(!strcmpci(sessioncontext->role,"dokter")){
             char *room=CariKodeDariDokter(&denah,sessioncontext->username);
             int row=UbahKodeRuangKeIdxRow(room);
             int col= UbahKodeRuangKeIdxCol(room);
             ruang currentRoom=denah.data[row][col];
-            if (!strcmpi(input,"help")){
+            if (!strcmpci(input,"help")){
                 menu("dokter");
-            }else if (!strcmpi(input,"DIAGNOSIS")){
+            }else if (!strcmpci(input,"DIAGNOSIS")){
                 user *pasien=peekQueue(&currentRoom.antrian);
                 DIAGNOSIS(pasien);
-            }else if (!strcmpi(input,"NGOBATIN")){
+            }else if (!strcmpci(input,"NGOBATIN")){
                 user *pasien=peekQueue(&currentRoom.antrian);
                 NGOBATIN(pasien);
             }
         }
-        else if(!stricmp(sessioncontext->role,"manager")){
-            if (!strnicmp(input,"lihat",5))
+        else if(!strcmpci(sessioncontext->role,"manager")){
+            if (!strncmpci(input,"lihat",5))
             {
-                LihatUser(&input[5]);
-            }else if (!strnicmp(input,"cari",4))
+                LihatUser(&input[6]);
+            }else if (!strncmpci(input,"cari",4))
             {
-                CariUser(&input[4]);
-            }else if (!strcmpi(input,"help")){
+                CariUser(&input[5]);
+            }else if (!strcmpci(input,"help")){
                 menu("manager");
-            }else if (!strcmpi(input,"SEMUA_ANTRIAN")){
+            }else if (!strcmpci(input,"SEMUA_ANTRIAN")){
                 PrintSemuaAntrian(&denah);
-            }else if (!strcmpi(input,"Tambah_dokter")){
+            }else if (!strcmpci(input,"Tambah_dokter")){
                 TambahDokter();
-            }else if (!strcmpi(input,"ASSIGN_DOKTER")){
+            }else if (!strcmpci(input,"ASSIGN_DOKTER")){
                 char username[max_usn];
                 char kode[max_usn];
                 printf("Username: ");
@@ -98,35 +99,38 @@ void command(){
             } 
         }
     }else{
-        printf("login dulu\n");
+        printf("Anda belum login\n");
         scanf("%s",input);
-        if (!strcmpi(input,"login"))
+        if (!strcmpci(input,"login"))
         {
             login();
-        } else if (!strcmpi(input,"exit"))
+        } else if (!strcmpci(input,"exit"))
         {
+            printf("sampai jumpa lagi\n");
+            save();
             exit(8);
-        } else if (!strcmpi(input,"help")){
+        } else if (!strcmpci(input,"help")){
             menu("NL");
-        }else if (!strcmpi(input,"regis"))
+        }else if (!strcmpci(input,"regis"))
         {
             regis();
-        }else if (!strcmpi(input,"lupa_password"))
+        }else if (!strcmpci(input,"lupa_password"))
         {
             LupaPassword();
         }
     }
 }
 void menu(char role[]){
-    //belum semua
-    if(!strcmpi(role,"NL")){
+    if(!strcmpci(role,"NL")){
         printf("=========== HELP ===========\n\nKamu belum login sebagai role apapun. Silahkan login terlebih dahulu.\n\n1. LOGIN: Masuk ke dalam akun yang sudah terdaftar\n2. REGISTER: Membuat akun baru\n3. LUPA_PASSWORD: jika anda lupa password akun anda\n4. EXIT: keluar dari program\n5. HELP: menampilkan command list\n");
-    }else if(!strcmpi(role,"pasien")){
-        printf("=========== HELP ===========\n\n1. LOGOUT: Keluar dari akun ini\n2. EXIT: keluar dari program\n3. HELP: menampilkan command list\n");
-    }else if(!strcmpi(role,"dokter")){
-        printf("=========== HELP ===========\n\n1. LOGOUT: Keluar dari akun ini\n2. EXIT: keluar dari program\n3. HELP: menampilkan command list\n");
+    }else if(!strcmpci(role,"pasien")){
+        printf("=========== HELP ===========\n\n1. LOGOUT: Keluar dari akun ini\n2. EXIT: keluar dari program\n3. HELP: menampilkan command list\n4.ANTRIAN: untuk menampilkan informasi antrian anda jika sudah daftar checkup \n5. Daftar_Checkup: untuk mendaftarkan diri untuk melakukan checkup\n6.MINUM_OBAT: untuk meminum obat yang diberikan dokter \n7.PENAWAR: untuk memmuntahkan kemabli obat jika anda salah minum obat\n8.PULANGDOK: minta izin kepada dokter untuk pulang\n9. Denah: untuk menampilkan denah rumah sakit\n10. ruangan_kode: untuk menampilkan informasi sebuah rungan, kode diisi dengan kode ruangan misal 'ruangan_A2'\n");
+    }else if(!strcmpci(role,"dokter")){
+        printf("=========== HELP ===========\n\n1. LOGOUT: Keluar dari akun ini\n2. EXIT: keluar dari program\n3. HELP: menampilkan command list\n4. Diagnosis: untuk mendiagnosis pasien yang ada di barisan terdepan\n5. Ngobatin: untuk mengobati pasien terdepan di antrian\n6. Denah: untuk menampilkan denah rumah sakit\n7. ruangan_kode: untuk menampilkan informasi sebuah rungan, kode diisi dengan kode ruangan misal 'ruangan_A2'\n");
 
-    }else if(!strcmpi(role,"manager")){
-        printf("=========== HELP ===========\n\n1. LOGOUT: Keluar dari akun ini\n2. EXIT: keluar dari program\n3. HELP: menampilkan command list\n");
+    }else if(!strcmpci(role,"manager")){
+        printf("=========== HELP ===========\n\n1. LOGOUT: Keluar dari akun ini\n2. EXIT: keluar dari program\n3. HELP: menampilkan command list\n4. lihat: untuk menampilkan daftar user, gunakan dengan nama role yang diingikan lihat_dokter untuk menampilkan dokter saja, lihat_pasien untuk menampilkan pasien saja, dan lihat_user untuk menampilkan semua user. \n5. cari: untuk mecari user berdasarkan nama atau id, gunakan format seperti command lihat, yaitu seperti cari_dokter,atau cari_user\n6. SEMUA_ANTRIAN: menampilkan semua antrian pada semua ruangan \n7.Tambah_dokter: untuk menambahkan user dokter baru \n8.ASSIGN_DOKTER: untuk meng-assign user ke sebuah ruangan\n9. Denah: untuk menampilkan denah rumah sakit\n10. ruangan_kode: untuk menampilkan informasi sebuah rungan, kode diisi dengan kode ruangan misal 'ruangan_A2'\n");
     }
 }
+
+
