@@ -6,7 +6,7 @@ extern Matrix denah;
 void command(){
     char input[max_usn];
     if (islogin==true){
-        printf("\n=============Hai %s apa yang anda ingin lakukan=============\n",sessioncontext->username);
+        printf("\n============= Hai %s apa yang anda ingin lakukan =============\n",sessioncontext->username);
         printf(">>>>");
         scanf("%s",input);
         if (!strcmpci(input,"logout"))
@@ -16,7 +16,7 @@ void command(){
         {
             printf("sampai jumpa lagi %s\n", sessioncontext->username);
             save();
-            exit(8);
+            exit(0);
         }else if (!strcmpci(input,"denah"))
         {
             PrintDenah(&denah);
@@ -42,10 +42,26 @@ void command(){
             }else if (!strcmpci(input,"PULANGDOK")){
                 boolean pulang=pulangdok(sessioncontext);
                 if(pulang){
-                    printf("silahkan pulang\n");
                     int row,col;
                     findPatientPositionOnMatrix(&denah,sessioncontext->id,&row,&col);
-                    dequeue(&(denah.data[row][col].antrian));
+                    if(row!=-1 && col!=-1) {
+                        dequeue(&(denah.data[row][col].antrian));
+                        sessioncontext->riwayat_penyakit[0]='\0';
+                        sessioncontext->suhu_tubuh=0;
+                        sessioncontext->tekanan_darah_sistolik=0;
+                        sessioncontext->tekanan_darah_diastolik=0;
+                        sessioncontext->detak_jantung=0;
+                        sessioncontext->saturasi_oksigen=0;
+                        sessioncontext->kadar_gula_darah=0;
+                        sessioncontext->berat_badan=0;
+                        sessioncontext->tinggi_badan=0;
+                        sessioncontext->kadar_kolesterol=0;
+                        sessioncontext->trombosit=0;
+                        printf("silahkan pulang\n");
+                    }
+                    else {
+                        printf("lu gaada dalam antrian manapun... pulang aja...\n");
+                    }
                 } else{
                     printf("lu minum aja ga betul -_-\n");
                 }
@@ -116,7 +132,7 @@ void command(){
         {
             printf("sampai jumpa lagi\n");
             save();
-            exit(8);
+            exit(0);
         } else if (!strcmpci(input,"help")){
             menu("NL");
         }else if (!strcmpci(input,"REGISTER"))
