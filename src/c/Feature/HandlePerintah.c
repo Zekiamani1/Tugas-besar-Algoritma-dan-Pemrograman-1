@@ -7,6 +7,7 @@ void command(){
     char input[max_usn];
     if (islogin==true){
         printf("\n=============Hai %s apa yang anda ingin lakukan=============\n",sessioncontext->username);
+        printf(">>>>");
         scanf("%s",input);
         if (!strcmpci(input,"logout"))
         {
@@ -45,7 +46,6 @@ void command(){
                     int row,col;
                     findPatientPositionOnMatrix(&denah,sessioncontext->id,&row,&col);
                     dequeue(&(denah.data[row][col].antrian));
-                    PrintSemuaAntrian(&denah);
                 } else{
                     printf("lu minum aja ga betul -_-\n");
                 }
@@ -60,10 +60,19 @@ void command(){
                 menu("dokter");
             }else if (!strcmpci(input,"DIAGNOSIS")){
                 user *pasien=peekQueue(&currentRoom.antrian);
+                if(pasien!=0){
                 DIAGNOSIS(pasien);
+            }else{
+                printf("Tidak ada pasien untuk diperiksa!\n");
+            }
             }else if (!strcmpci(input,"NGOBATIN")){
                 user *pasien=peekQueue(&currentRoom.antrian);
+                if(pasien!=0){
                 NGOBATIN(pasien);
+            }else{
+                printf("Tidak ada pasien untuk diobatin!\n");
+            }
+                
             }
         }
         else if(!strcmpci(sessioncontext->role,"manager")){
@@ -92,14 +101,13 @@ void command(){
                     int col = UbahKodeRuangKeIdxCol(kode);
                     int row = UbahKodeRuangKeIdxRow(kode);
                     AssignDokter(&denah.data[row][col],dokter);
-                    PrintRuang(denah.data[row][col]);
                 } else{
                     printf("tidak ada dokter bernama %s",username);
                 }
             } 
         }
     }else{
-        printf("Anda belum login\n");
+        printf(">>>>");
         scanf("%s",input);
         if (!strcmpci(input,"login"))
         {
@@ -111,7 +119,7 @@ void command(){
             exit(8);
         } else if (!strcmpci(input,"help")){
             menu("NL");
-        }else if (!strcmpci(input,"regis"))
+        }else if (!strcmpci(input,"REGISTER"))
         {
             regis();
         }else if (!strcmpci(input,"lupa_password"))

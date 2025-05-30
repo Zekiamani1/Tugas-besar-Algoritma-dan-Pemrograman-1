@@ -30,8 +30,20 @@ void LoadUserToListdin();
 //proses:me-load semua data user yang ada dalam file csv kedalam list user
 //I.S. list user belum terdefinisi
 //F.S list user terdefinisi dan berisikan semua user yg ada dalam file csv
+
 void loadDenah();
+//proses:me-load semua data config yang ada dalam file config.txt 
+//I.S. denah belum terdefinisi
+//F.S denah terdefinisi dan inventory dan perut user yang berkaitan diisi sesuai config 
+
 void loadUsername();
+//proses:me-load semua data nama ke dalam set usernames 
+//I.S. set usernames  belum terdefinisi
+//F.S set usernames  terdefinisi dan diisi nama nama user
 void save();
+//proses:menyimpan data semua perubahan yang terjadi selama runtime
+//I.S. config.txt dan user.csv belum diubahh
+//F.S mengupdate data config.txt dan user.csv sesuai hasil runtime
 void initiate();
+//menginisiasi semua variabel global
 #endif

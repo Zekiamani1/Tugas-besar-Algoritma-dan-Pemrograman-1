@@ -26,6 +26,7 @@ void TambahDokter(){
         userbaru.id=ELMT(listuser,ListDinUser_getLastIdx(listuser)).id + 1;
         ListDinUser_insertLast(&listuser,userbaru);
         SetAdd(usernames,usn);
+        printf("dokter %s telah ditambahkan\n", usn);
     }   
 }
 void LihatUser(char role[]){
@@ -82,7 +83,7 @@ void CariUser(char role[]){
         if(idx!=IDX_UNDEF){
             ListDinUser_insertLast(&hasil,ELMT(temp,idx));
         } else{
-            printf("ga ada\n");
+            printf("user tidak ditemukan\n\n");
         }
     } else if(base==2){
         char nama[max_usn];
@@ -92,11 +93,11 @@ void CariUser(char role[]){
         if(idx!=IDX_UNDEF){
             ListDinUser_insertLast(&hasil,ELMT(temp,idx));
         } else{
-            printf("ga ada\n");
+            printf( "user tidak ditemukan\n");
         }
     } else if(base==3 && !(strcmp(role,"pasien"))){
         char penyakit[max_usn];
-        printf("masukkan nama penyakit:\n");
+        printf("masukkan nama penyakit: ");
         scanf("%s", penyakit);
         for (int i = 0; i < listUserLength(temp); i++)
         {
@@ -105,12 +106,14 @@ void CariUser(char role[]){
             }
         }
         if(listUserLength(hasil)==0){
-            printf("ga ada wok");
+            printf("ga ada wok\n");
         }
-    } else{
-            printf("nguwawor");
+    }else{
+            printf("pilihan tidak ada\n");
         }
-    printlist(hasil);
+    if(listUserLength(hasil)!=0){
+        printlist(hasil);
+    }
     dealocateListUser(&temp);
     dealocateListUser(&hasil);
 }

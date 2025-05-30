@@ -10,7 +10,7 @@ void NGOBATIN (user *pasien){
 
     printf("Dokter sedang mengobati pasien!\n");
     //Cek apakah pasien sudah di diagnosis
-    if(!(strcmp(pasien->riwayat_penyakit, "none"))){
+    if(!(strcmp(pasien->riwayat_penyakit, "none")) || !(strcmp(pasien->riwayat_penyakit, ""))){
         printf("Pasien tidak memiliki penyakit!\nPasien belum di diagnosis!");
     }
     else{

@@ -33,8 +33,9 @@ void PrintRuang(ruang ruangan){
 void AssignDokter(ruang *ruangan, user dokter){
     if(ruangan->dokter.id == 0){
         ruangan->dokter = dokter;
+        printf("dokter %s kini menempati ruangan ini\n",dokter.username);
     } else{
-        printf("dokter %s sudah menempati ruang ini", ruangan->dokter.username);
+        printf("dokter %s sudah menempati ruang ini\n", ruangan->dokter.username);
     }
 }
 

@@ -26,6 +26,7 @@ void regis(){
         userbaru.id=ELMT(listuser,ListDinUser_getLastIdx(listuser)).id + 1;
         ListDinUser_insertLast(&listuser,userbaru);
         SetAdd(usernames,usn);
+        printf("Registerasi berhasil, silahkan login\n");
     } 
 }
 void login(){
@@ -41,6 +42,7 @@ void login(){
         if(!strcmp(ELMT(listuser,idx).password,pass)){
             islogin=true;
             sessioncontext=&ELMT(listuser,idx);
+            printf("login berhasil\n");
             return;
         }
         printf("password salah\n");
@@ -53,12 +55,14 @@ void logout(){
 }
 void LupaPassword(){
         printf("\n====================Lupa Password====================\n");
+        printf("Username: ");
     char username[max_usn];
     scanf("%s",username);
     int idx=ListDinUser_indexFromName(listuser,username);
     if(idx!=IDX_UNDEF){
         char kode[(strlen(username)* 2 )];
         char *encode=RLE(ELMT(listuser,idx).username);
+        printf("Kode unik: ");
         scanf("%s",kode);
         if(!(strcmpci(kode,encode))){
             printf("Halo, %s silahkan daftarkan ulang password anda:",ELMT(listuser,idx).username);
@@ -68,10 +72,10 @@ void LupaPassword(){
             printf("Daftar ulang password berhasil, silahkan melakukan login\n");
         }
         else{
-            printf("kode unik salah");
+            printf("kode unik salah\n");
         }
     }
     else{
-        printf("username tidak terdaftar");
+        printf("username tidak terdaftar\n");
     }
 }

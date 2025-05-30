@@ -75,7 +75,7 @@ boolean isMapObatFull(MapObat m){
 void printMapObat(MapObat m, KeyType idObat){
     int idx = findIdxObat(m, idObat);
     if (idx != IDX_UNDEF) {
-        printf("%s", m.buffer[idx].namaObat);
+        puts(m.buffer[idx].namaObat);
     }
     
     
