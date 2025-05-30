@@ -7,7 +7,7 @@
 #include "../ADT/MapObatPenyakit.h"
 #include "../ADT/MapObat.h"
 #include "../ADT/MapPenyakit.h"
-#include "Boolean.h"
+#include "boolean.h"
 #include "../ADT/queue.h"
 
 void NGOBATIN (user *pasien);
