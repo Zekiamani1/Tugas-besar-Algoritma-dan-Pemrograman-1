@@ -18,4 +18,3 @@ id;username;password;role;riwayat_penyakit;suhu_tubuh;tekanan_darah_sistolik;tek
 24;ropik;pass240;pasien;;36.200001;103;87;65;96.599998;102;72.300003;184;150;292
 88;zeru;pass77;manager;;0.000000;0;0;0;0.000000;0;0.000000;0;0;0
 100;pendatang;pendatangbaru;pasien;;0.000000;0;0;0;0.000000;0;0.000000;0;0;0
-101;zeki;muani;pasien;none;0.000000;0;0;0;0.000000;0;0.000000;0;0;0

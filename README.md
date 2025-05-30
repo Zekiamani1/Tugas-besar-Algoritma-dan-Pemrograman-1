@@ -1,18 +1,28 @@
-How to use:
+# IF1210 Algoritma dan Pemrograman 2025
+> Tugas Besar - IF1210 Algoritma dan Pemrograman 2025
+## Anggota Kelompok
+repository ini adalah repository untuk tugas besar mata kuliah IF1210 kelompok K02-L dengan anggota:
+1. 13524082	- Zeki Amani
+2. 13524006	- Gabriella Botimada Lubis
+3. 13524124	- Zahran Alvan Putra Winarko
+4. 13524108	- Daffa Mutaqin Tetaputra
+5. 13524072	- I Gusti Ngurah Alit Dharma Y
+6. 13524144	- Jonathan Harijadi
 
-because currently the program mainly tested and build on windows, so on the meantime please use gcc on windows. we will upadate this shortly so it can use makefile on linux
+## Directory Information
 
-how to compile:
-open src directory on commandline, and type this to compile
+- build : Berisi hasil make dari code
+- doc : Berisi laporan dari Tugas Besar ini
+- src : Berisi source code
 
-gcc -o main main.c c/ADT/user.c c/ADT/listdinuser.c c/Feature/Handle perintah.c c/Feature/authentication.c c/Feature/initiate.c c/Feature/manajerial.c c/Feature/util.c
+## How to execute
 
-currently available command:
- - help
- - login
- - regis(unique username validation hasn't been implemented)
- - logout
- - exit
- - lihatUser (user can be modified for any role like lihatDokter) (only for manager role)
- - cariUser (user can be modified for any role like cariDokter) (only for manager role)
- - lupa_password
+- install wsl and make
+- download release
+- buka root directory dari repository ini dengan shell
+- masukkan "make" pada shell untuk memulai build program
+- jika directory build sudah muncul, masukkan "make run" untuk menjalankan program
+
+## How to use
+
+Command yang tersedia dapat dilihat dengan menggunakan command "help"

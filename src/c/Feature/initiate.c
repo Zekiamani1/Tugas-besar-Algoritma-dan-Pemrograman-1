@@ -8,7 +8,7 @@ Set *usernames;
 int col,row,size,outside;
 void LoadUserToListdin(){
     FILE *dataUser;
-    dataUser = fopen("file/user.csv","r");
+    dataUser = fopen("src/file/user.csv","r");
     user tempo;
     
     char temp[999];
@@ -27,7 +27,7 @@ void LoadUserToListdin(){
 void loadDenah(){
     FILE *config;
     
-    config = fopen("file/config.txt","r");
+    config = fopen("src/file/config.txt","r");
     baca(config,"ii",' ',2,&row,&col);
     baca(config,"ii",' ',2,&size,&outside);
     CreateMatrixDenah(&denah,row,col,size);
@@ -101,7 +101,7 @@ void loadDenah(){
 
 void LoadObatPenyakitToMapObatPenyakit(){
     FILE *dataObatPenyakit;
-    dataObatPenyakit = fopen("file/obat_penyakit.csv","r");
+    dataObatPenyakit = fopen("src/file/obat_penyakit.csv","r");
     ObatPenyakitFile tempo;
     char temp[999];
     CreateMapObatPenyakit(&mapobatpenyakit,100);
@@ -115,7 +115,7 @@ void LoadObatPenyakitToMapObatPenyakit(){
 
 void LoadObatToMapObat(){
     FILE *dataObat;
-    dataObat = fopen("file/obat.csv","r");
+    dataObat = fopen("src/file/obat.csv","r");
     ObatEntry tempo;
     char temp[999];
     CreateMapObat(&mapobat,100);
@@ -130,7 +130,7 @@ void LoadObatToMapObat(){
 
 void LoadPenyakitToMapPenyakit(){
     FILE *dataPenyakit;
-    dataPenyakit = fopen("file/penyakit.csv","r");
+    dataPenyakit = fopen("src/file/penyakit.csv","r");
     penyakit tempo;
     char temp[999];
     CreateMapPenyakit(&mappenyakit,100);
@@ -156,7 +156,7 @@ void loadUsername(){
 
 void save(){
     FILE *dataUser;
-    dataUser = fopen("file/user.csv","w");
+    dataUser = fopen("src/file/user.csv","w");
     fprintf(dataUser,"id;username;password;role;riwayat_penyakit;suhu_tubuh;tekanan_darah_sistolik;tekanan_darah_diastolik;detak_jantung;saturasi_oksigen;kadar_gula_darah;berat_badan;tinggi_badan;kadar_kolesterol;trombosit\n");
     for (int i = 0; i < listUserLength(listuser); i++)
     {
@@ -168,7 +168,7 @@ void save(){
     }
     fclose(dataUser);
     FILE *config;
-    config = fopen("file/config.txt","w");
+    config = fopen("src/file/config.txt","w");
     fprintf(config,"%d %d\n", row,col);
     fprintf(config,"%d %d\n",size,outside);
     for (int i = 0; i < row; i++)
@@ -242,7 +242,6 @@ void save(){
 }
 void initiate(){
     LoadUserToListdin();
-    printlist(listuser);
     loadDenah();
     LoadObatPenyakitToMapObatPenyakit();
     LoadObatToMapObat();
