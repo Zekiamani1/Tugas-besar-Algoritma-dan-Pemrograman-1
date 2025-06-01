@@ -80,7 +80,7 @@ boolean ListDinUser_isFull(ListDin l);
 /* Mengirimkan true jika list l penuh, mengirimkan false jika tidak */
    
 
-void printlist(ListDin l);
+void printlist(ListDin l, int mode);
 // menampilkan data pada list
 //I.S=F.S
 
@@ -120,9 +120,18 @@ void ListDinUser_sort(ListDin *l, boolean asc);
 /* I.S. l boleh kosong */
 /* F.S. Jika asc = true, l terurut membesar */
 /*      Jika asc = false, l terurut mengecil */
-/* Proses : Mengurutkan l dengan salah satu algoritma sorting,
-    algoritma bebas */
-    
+/* Proses : Mengurutkan l berdasarkan id*/
+void ListDinUser_sortaura(ListDin *l, boolean asc);
+  /* I.S. l boleh kosong */
+/* F.S. Jika asc = true, l terurut membesar */
+/*      Jika asc = false, l terurut mengecil */
+/* Proses : Mengurutkan l berdasarkan aura*/
+
+void ListDinUser_sortbanarich(ListDin *l, boolean asc);
+  /* I.S. l boleh kosong */
+/* F.S. Jika asc = true, l terurut membesar */
+/*      Jika asc = false, l terurut mengecil */
+/* Proses : Mengurutkan l berdasarkan banarich*/
 void ListDinUser_insertLast(ListDin *l, user val);
 /* Proses: Menambahkan val sebagai elemen terakhir list */
 /* I.S. List l boleh kosong, dan boleh penuh */

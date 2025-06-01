@@ -5,7 +5,7 @@ void antrian_saya(Matrix *dokterList, int currentUserId) {
     if (row!=-1 && row != -1) {
         int position = findPatientPosition(&(dokterList->data[row][col].antrian), currentUserId);
         printf("Status antrian Anda:\n");
-        printf("Dokter: %s\n", dokterList->data[row][col].dokter.username);
+        printf("Dokter: %s\n", dokterList->data[row][col].dokter->username);
         printf("Ruangan: %s\n", dokterList->data[row][col].koderuang);
         printf("Posisi antrian: %d dari %d\n", position, dokterList->data[row][col].antrian.size);
     }

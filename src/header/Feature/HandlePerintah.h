@@ -9,6 +9,7 @@
 #include "minum.h"
 #include "fiturDokter.h"
 #include "util.h"
+#include "banarich.h"
 
 
 void command();
@@ -16,4 +17,8 @@ void command();
 
 void menu(char role[]);
  //menampilkan commandlist yg bisa digunakan user
+void leaderboard();
+//menampilkan leaderboard banarich
+void dingin();
+//menampilkan daftar dokter yang ada di rumah sakit
 #endif

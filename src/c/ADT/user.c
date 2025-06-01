@@ -16,8 +16,10 @@ void usercopy(user uIn, user *uOut){
     uOut->tinggi_badan=uIn.tinggi_badan;
     uOut->kadar_kolesterol=uIn.kadar_kolesterol;
     uOut->trombosit=uIn.trombosit;
+    uOut->banarich=uIn.banarich;
     strcpy(uOut->spesialisasi,uIn.spesialisasi);
     uOut->neffObat=uIn.neffObat;
+    uOut->aura=uIn.aura;
 }
 void createUser(user *u){
     u->id=0;
@@ -38,6 +40,8 @@ void createUser(user *u){
     strcpy(u->spesialisasi,"");
     u->neffObat=0;
     CreateStack(&u->perut);
+    u->banarich=0;
+    u->aura=0;
 }
 boolean UserIsEqual(user u1, user u2){
     if(!strcmp(u1.username,u2.username)){

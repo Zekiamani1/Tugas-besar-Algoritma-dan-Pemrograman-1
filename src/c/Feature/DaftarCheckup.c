@@ -1,4 +1,5 @@
 #include "../../header/Feature/DaftarCheckup.h"
+extern int profit;
 boolean validatePositiveNumber(float value, const char* fieldName) {
     if (value <= 0) {
         printf("%s harus berupa angka positif!\n", fieldName);
@@ -91,41 +92,57 @@ void daftar_checkup(Matrix *dokterList, user *currentUser) {//input di ubah jadi
     for (int i = 0; i < dokterList->rows; i++) {
         for (int j = 0; j < dokterList->cols; j++)
         {
-            if(dokterList->data[i][j].dokter.id!=0 && dokterList->data[i][j].kapasitas !=dokterList->data[i][j].antrian.size ){
-                printf("%d. %s - %s - %s (Antrian: %d orang)\n", 
-                k+1, dokterList->data[i][j].dokter.username, dokterList->data[i][j].dokter.spesialisasi, 
-                dokterList->data[i][j].koderuang, dokterList->data[i][j].antrian.size);
+            if(dokterList->data[i][j].dokter->id!=0 && dokterList->data[i][j].kapasitas !=dokterList->data[i][j].antrian.size ){
+                printf("%d. %s - spesialis umum - %s - biaya %d banarich - %d aura🥶 - (Antrian: %d orang)\n", 
+                k+1, dokterList->data[i][j].dokter->username,
+                dokterList->data[i][j].koderuang, 
+                10+(dokterList->data[i][j].dokter->aura)*2,
+                dokterList->data[i][j].dokter->aura,
+                dokterList->data[i][j].antrian.size);
                 k++;
             }
         }
     }
 
     int pilihan;
-    do {
-        printf("Pilih dokter (1-%d): ", k+1);
-        scanf("%d", &pilihan);
-        if (pilihan < 1 || pilihan > k+1) {
-            printf("Pilihan tidak valid. Silakan pilih antara 1-%d\n", k+1);
-        }
-    } while (pilihan < 1 || pilihan > k+1);
-    k=0;
-    for (int i = 0; i < dokterList->rows; i++) {
-        for (int j = 0; j < dokterList->cols; j++)
-        {
-            if(dokterList->data[i][j].dokter.id!=0 && dokterList->data[i][j].kapasitas !=dokterList->data[i][j].antrian.size ){
-                k++;
-                if(k==pilihan){
-                    row=i;
-                    col=j;
-                    break;
+    boolean cukup = false;
+    do{
+        do {
+            printf("Pilih dokter (1-%d): ", k+1);
+            scanf("%d", &pilihan);
+            if (pilihan < 1 || pilihan > k+1) {
+                printf("Pilihan tidak valid. Silakan pilih antara 1-%d\n", k+1);
+            }
+        } while (pilihan < 1 || pilihan > k+1);
+        k=0;
+        for (int i = 0; i < dokterList->rows; i++) {
+            for (int j = 0; j < dokterList->cols; j++)
+            {
+                if(dokterList->data[i][j].dokter->id!=0 && dokterList->data[i][j].kapasitas !=dokterList->data[i][j].antrian.size ){
+                    k++;
+                    if(k==pilihan){
+                        row=i;
+                        col=j;
+                        if(dokterList->data[row][col].dokter->aura*2 + 10 > currentUser->banarich){
+                            printf("Maaf, Anda tidak memiliki cukup Banarich untuk mendaftar check-up dengan dokter ini.\n");
+                            cukup = false;
+                        } else {
+                            cukup = true;
+                        }
+                        break;
+                    }
                 }
             }
         }
-    }
+    }while(!cukup);
     enqueue(&(dokterList->data[row][col].antrian), currentUser);
     
+    int harga=10+(dokterList->data[row][col].dokter->aura)*2;
     printf("\nPendaftaran check-up berhasil!\n");
     printf("Anda terdaftar pada antrian %s di ruangan %s.\n", 
-           dokterList->data[row][col].dokter.username, dokterList->data[row][col].koderuang);
+           dokterList->data[row][col].dokter->username, dokterList->data[row][col].koderuang);
     printf("Posisi antrian Anda: %d\n", dokterList->data[row][col].antrian.size);
+    currentUser->banarich=currentUser->banarich - harga;
+    profit=profit+(harga*2)/10;
+    dokterList->data[row][col].dokter->banarich=dokterList->data[row][col].dokter->banarich + (harga*8)/10;
 }
