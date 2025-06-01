@@ -5,6 +5,8 @@ MapPenyakit mappenyakit;
 ListDin listuser;
 Matrix denah;
 Set *usernames;
+int profit;
+
 int col,row,size,outside;
 void LoadUserToListdin(){
     FILE *dataUser;
@@ -17,7 +19,7 @@ void LoadUserToListdin(){
     int i=1;
     while(!feof(dataUser)){  
         createUser(&tempo);
-        baca(dataUser, "issssfiiififiii",';' ,15,&(tempo.id), tempo.username, tempo.password,tempo.role,tempo.riwayat_penyakit,&tempo.suhu_tubuh,&tempo.tekanan_darah_sistolik,&tempo.tekanan_darah_diastolik,&tempo.detak_jantung,&tempo.saturasi_oksigen,&tempo.kadar_gula_darah,&tempo.berat_badan,&tempo.tinggi_badan,&tempo.kadar_kolesterol,&tempo.trombosit);
+        baca(dataUser, "issssfiiififiiiii",';' ,17,&(tempo.id), tempo.username, tempo.password,tempo.role,tempo.riwayat_penyakit,&tempo.suhu_tubuh,&tempo.tekanan_darah_sistolik,&tempo.tekanan_darah_diastolik,&tempo.detak_jantung,&tempo.saturasi_oksigen,&tempo.kadar_gula_darah,&tempo.berat_badan,&tempo.tinggi_badan,&tempo.kadar_kolesterol,&tempo.trombosit,&tempo.banarich,&tempo.aura);
         ListDinUser_insertLast(&listuser,tempo);
         i++;
     }
@@ -39,7 +41,7 @@ void loadDenah(){
             int id;
             int lanjut=baca(config,"i",' ',1,&id);
             if(id!=0){
-                denah.data[i][j].dokter = ELMT(listuser,ListDinUser_indexFromId(listuser,id));
+                denah.data[i][j].dokter = &ELMT(listuser,ListDinUser_indexFromId(listuser,id));
                 int temp=0;
                 if(lanjut){
                     while(baca(config,"i",' ',1,&temp))
@@ -157,13 +159,13 @@ void loadUsername(){
 void save(){
     FILE *dataUser;
     dataUser = fopen("src/file/user.csv","w");
-    fprintf(dataUser,"id;username;password;role;riwayat_penyakit;suhu_tubuh;tekanan_darah_sistolik;tekanan_darah_diastolik;detak_jantung;saturasi_oksigen;kadar_gula_darah;berat_badan;tinggi_badan;kadar_kolesterol;trombosit\n");
+    fprintf(dataUser,"id;username;password;role;riwayat_penyakit;suhu_tubuh;tekanan_darah_sistolik;tekanan_darah_diastolik;detak_jantung;saturasi_oksigen;kadar_gula_darah;berat_badan;tinggi_badan;kadar_kolesterol;trombosit;banarich;aura\n");
     for (int i = 0; i < listUserLength(listuser); i++)
     {
         if(i==listUserLength(listuser)-1){
-            fprintf(dataUser,"%d;%s;%s;%s;%s;%f;%d;%d;%d;%f;%d;%f;%d;%d;%d",ELMT(listuser,i).id, ELMT(listuser,i).username, ELMT(listuser,i).password,ELMT(listuser,i).role,ELMT(listuser,i).riwayat_penyakit,ELMT(listuser,i).suhu_tubuh,ELMT(listuser,i).tekanan_darah_sistolik,ELMT(listuser,i).tekanan_darah_diastolik,ELMT(listuser,i).detak_jantung,ELMT(listuser,i).saturasi_oksigen,ELMT(listuser,i).kadar_gula_darah,ELMT(listuser,i).berat_badan,ELMT(listuser,i).tinggi_badan,ELMT(listuser,i).kadar_kolesterol,ELMT(listuser,i).trombosit);
+            fprintf(dataUser,"%d;%s;%s;%s;%s;%f;%d;%d;%d;%f;%d;%f;%d;%d;%d;%d;%d",ELMT(listuser,i).id, ELMT(listuser,i).username, ELMT(listuser,i).password,ELMT(listuser,i).role,ELMT(listuser,i).riwayat_penyakit,ELMT(listuser,i).suhu_tubuh,ELMT(listuser,i).tekanan_darah_sistolik,ELMT(listuser,i).tekanan_darah_diastolik,ELMT(listuser,i).detak_jantung,ELMT(listuser,i).saturasi_oksigen,ELMT(listuser,i).kadar_gula_darah,ELMT(listuser,i).berat_badan,ELMT(listuser,i).tinggi_badan,ELMT(listuser,i).kadar_kolesterol,ELMT(listuser,i).trombosit,ELMT(listuser,i).banarich, ELMT(listuser,i).aura);
         }else{
-            fprintf(dataUser,"%d;%s;%s;%s;%s;%f;%d;%d;%d;%f;%d;%f;%d;%d;%d\n",ELMT(listuser,i).id, ELMT(listuser,i).username, ELMT(listuser,i).password,ELMT(listuser,i).role,ELMT(listuser,i).riwayat_penyakit,ELMT(listuser,i).suhu_tubuh,ELMT(listuser,i).tekanan_darah_sistolik,ELMT(listuser,i).tekanan_darah_diastolik,ELMT(listuser,i).detak_jantung,ELMT(listuser,i).saturasi_oksigen,ELMT(listuser,i).kadar_gula_darah,ELMT(listuser,i).berat_badan,ELMT(listuser,i).tinggi_badan,ELMT(listuser,i).kadar_kolesterol,ELMT(listuser,i).trombosit);
+            fprintf(dataUser,"%d;%s;%s;%s;%s;%f;%d;%d;%d;%f;%d;%f;%d;%d;%d;%d;%d\n",ELMT(listuser,i).id, ELMT(listuser,i).username, ELMT(listuser,i).password,ELMT(listuser,i).role,ELMT(listuser,i).riwayat_penyakit,ELMT(listuser,i).suhu_tubuh,ELMT(listuser,i).tekanan_darah_sistolik,ELMT(listuser,i).tekanan_darah_diastolik,ELMT(listuser,i).detak_jantung,ELMT(listuser,i).saturasi_oksigen,ELMT(listuser,i).kadar_gula_darah,ELMT(listuser,i).berat_badan,ELMT(listuser,i).tinggi_badan,ELMT(listuser,i).kadar_kolesterol,ELMT(listuser,i).trombosit,ELMT(listuser,i).banarich, ELMT(listuser,i).aura);
         }   
     }
     fclose(dataUser);
@@ -175,7 +177,7 @@ void save(){
     {
         for (int j = 0; j < col; j++)
         {
-            fprintf(config,"%d",denah.data[i][j].dokter.id);
+            fprintf(config,"%d",denah.data[i][j].dokter->id);
             if(denah.data[i][j].antrian.size!=0){
                 AntrianNode* current = denah.data[i][j].antrian.front;
                 for(int a = 0; a < denah.data[i][j].antrian.size; a++){
@@ -240,7 +242,28 @@ void save(){
         }
     }
 }
+void sambutan(){
+    
+
+    printf("\nLoading");
+    for (int i = 0; i < 3; i++) {
+        fflush(stdout);
+        sleep(1); // jeda 1 detik
+        printf(".");
+    }
+    printf("\n\n");
+    printf("\033[1;33m");
+    printf("    ███╗   ██╗██╗███╗   ███╗ ██████╗ ███╗   ██╗    ██╗  ██╗ ██████╗ ███████╗██████╗ ██╗████████╗ █████╗ ██╗     \n");
+    printf("    ████╗  ██║██║████╗ ████║██╔═══██╗████╗  ██║    ██║  ██║██╔═══██╗██╔════╝██╔══██╗██║╚══██╔══╝██╔══██╗██║     \n");
+    printf("    ██╔██╗ ██║██║██╔████╔██║██║   ██║██╔██╗ ██║    ███████║██║   ██║███████╗██████╔╝██║   ██║   ███████║██║     \n");
+    printf("    ██║╚██╗██║██║██║╚██╔╝██║██║   ██║██║╚██╗██║    ██╔══██║██║   ██║╚════██║██╔═══╝ ██║   ██║   ██╔══██║██║     \n");
+    printf("    ██║ ╚████║██║██║ ╚═╝ ██║╚██████╔╝██║ ╚████║    ██║  ██║╚██████╔╝███████║██║     ██║   ██║   ██║  ██║███████╗\n");
+    printf("    ╚═╝  ╚═══╝╚═╝╚═╝     ╚═╝ ╚═════╝ ╚═╝  ╚═══╝    ╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚═╝     ╚═╝   ╚═╝   ╚═╝  ╚═╝╚══════╝\n");
+    printf("\033[0m");
+}
 void initiate(){
+    profit=0;
+    sambutan();
     LoadUserToListdin();
     loadDenah();
     LoadObatPenyakitToMapObatPenyakit();

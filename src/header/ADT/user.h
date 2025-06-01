@@ -28,10 +28,12 @@ typedef struct
     int tinggi_badan;
     int kadar_kolesterol;
     int trombosit;
+    int banarich;
     char spesialisasi[max_usn];
     Stack perut;
     int obat[999];
     int neffObat;
+    int aura;
 } user;
 
 void createUser(user *u);

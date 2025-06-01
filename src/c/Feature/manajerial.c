@@ -43,16 +43,32 @@ void LihatUser(char role[]){
         }
     }
     printf("urutkan berdasarkan apa?\n1. ID\n2. Nama\n");
+    if(!(strcmp(role,"dokter"))){
+        printf("3. aura\n");
+    }
     int base,urutan;
     scanf("%d", &base);
     printf("urutkan sort?\n1. ASC\n2. DESC\n");
     scanf("%d", &urutan);
     if (base==1){
         ListDinUser_sort(&temp,urutan);
-    }else{
+    }else if(base==2){
         ListDinUser_sortl(&temp,urutan);
+    }else if(base==3 && !(strcmp(role,"dokter"))){
+        ListDinUser_sortaura(&temp,urutan);
+        printlist(temp,3);
+        return;
+    } else{
+        printf("pilihan tidak ada\n");
+        return;
     }
-    printlist(temp);
+    if(!strcmp(role,"pasien")){
+        printlist(temp,1);
+    } else if(!strcmp(role,"user")){
+        printlist(temp,0);
+    } else{
+        printlist(temp,4);
+    }
     dealocateListUser(&temp);
 }
 void CariUser(char role[]){
@@ -84,6 +100,7 @@ void CariUser(char role[]){
             ListDinUser_insertLast(&hasil,ELMT(temp,idx));
         } else{
             printf("user tidak ditemukan\n\n");
+            return;
         }
     } else if(base==2){
         char nama[max_usn];
@@ -94,6 +111,7 @@ void CariUser(char role[]){
             ListDinUser_insertLast(&hasil,ELMT(temp,idx));
         } else{
             printf( "user tidak ditemukan\n");
+            return;
         }
     } else if(base==3 && !(strcmp(role,"pasien"))){
         char penyakit[max_usn];
@@ -107,12 +125,17 @@ void CariUser(char role[]){
         }
         if(listUserLength(hasil)==0){
             printf("ga ada wok\n");
+            return;
         }
     }else{
             printf("pilihan tidak ada\n");
         }
-    if(listUserLength(hasil)!=0){
-        printlist(hasil);
+    if(!strcmp(role,"pasien")){
+        printlist(hasil,1);
+    } else if(!strcmp(role,"user")){
+        printlist(hasil,0);
+    } else{
+        printlist(hasil,4);
     }
     dealocateListUser(&temp);
     dealocateListUser(&hasil);

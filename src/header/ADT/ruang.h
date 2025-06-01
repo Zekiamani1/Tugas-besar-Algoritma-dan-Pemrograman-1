@@ -6,7 +6,7 @@ typedef struct {
     char koderuang[2];
     int kapasitas;
     int jumlahPasien;
-    user dokter;
+    user *dokter;
     QueueDokter antrian;
 }ruang;
 void CreateRuangan(ruang *ruangan,char koderuang[],int kapasitas);
@@ -17,7 +17,7 @@ char *NamaDokter(ruang ruangan);
 void PrintRuang(ruang ruangan);
 //menampilkan antrian pada ruangan ini
 //catatan: tunggu adt queue
-void AssignDokter(ruang *ruangan, user dokter);
+void AssignDokter(ruang *ruangan, user *dokter);
 //mengassign dokter ke sebuah ruangan
 //cek apakah ruangan kosong, jika iya, maka salin data dokter(input/argumen) ke ruangan.dokter
 int UbahKodeRuangKeIdxRow(char kode[]);

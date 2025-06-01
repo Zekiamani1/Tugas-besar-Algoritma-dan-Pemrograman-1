@@ -155,6 +155,78 @@ void ListDinUser_sort(ListDin *l, boolean asc){
 
     }
 }
+void ListDinUser_sortaura(ListDin *l, boolean asc){
+    if(asc==1){
+        for (int i = 0; i < listUserLength(*l); i++)
+        {
+            int min_idx = i;
+            for (int j = i + 1; j < listUserLength(*l); j++) {
+                if (ELMT(*l,j).aura < ELMT(*l,min_idx).aura) {
+                    min_idx = j;
+                }
+            }
+            user temp;
+            usercopy(ELMT(*l,i),&temp);
+            usercopy(ELMT(*l,min_idx),&ELMT(*l,i));
+            usercopy(temp,&ELMT(*l,min_idx));
+        }
+        
+    }else{
+        for (int i = 0; i < listUserLength(*l); i++)
+        {
+            int max_idx = i;
+            for (int j = i + 1; j < listUserLength(*l); j++) {
+                if (ELMT(*l,j).aura > ELMT(*l,max_idx).aura) {
+                    max_idx = j;
+                }
+            }
+            user temp;
+            usercopy(ELMT(*l,i),&temp);
+            usercopy(ELMT(*l,max_idx),&ELMT(*l,i));
+            usercopy(temp,&ELMT(*l,max_idx));
+            
+        }
+        
+
+    }
+}
+
+void ListDinUser_sortbanarich(ListDin *l, boolean asc){
+    if(asc==1){
+        for (int i = 0; i < listUserLength(*l); i++)
+        {
+            int min_idx = i;
+            for (int j = i + 1; j < listUserLength(*l); j++) {
+                if (ELMT(*l,j).banarich < ELMT(*l,min_idx).banarich) {
+                    min_idx = j;
+                }
+            }
+            user temp;
+            usercopy(ELMT(*l,i),&temp);
+            usercopy(ELMT(*l,min_idx),&ELMT(*l,i));
+            usercopy(temp,&ELMT(*l,min_idx));
+        }
+        
+    }else{
+        for (int i = 0; i < listUserLength(*l); i++)
+        {
+            int max_idx = i;
+            for (int j = i + 1; j < listUserLength(*l); j++) {
+                if (ELMT(*l,j).banarich > ELMT(*l,max_idx).banarich) {
+                    max_idx = j;
+                }
+            }
+            user temp;
+            usercopy(ELMT(*l,i),&temp);
+            usercopy(ELMT(*l,max_idx),&ELMT(*l,i));
+            usercopy(temp,&ELMT(*l,max_idx));
+            
+        }
+        
+
+    }
+}
+
 void ListDinUser_insertLast(ListDin *l, user val){
     if(ListDinUser_isFull(*l)){
         expandList(l,2*listUserLength(*l));
@@ -168,13 +240,50 @@ void ListDinUser_deleteLast(ListDin *l, user *val){
     *val=ELMT(*l,i);
     NEFF(*l)-=1;
 }
-void printlist(ListDin l){
-    printf("ID\t|Nama                 \t|Role                    \t|Penyakit                       \n");
-    printf("-----------------------------------------------------------------------------------\n");
-    for (int i = 0; i < listUserLength(l); i++)
-    {
-        printf("%d\t|%s             \t|%s                    \t|%s                       \n",ELMT(l,i).id, ELMT(l,i).username, ELMT(l,i).role,ELMT(l,i).riwayat_penyakit);
+void printlist(ListDin l,int mode){
+    if(mode==0){
+        printf("ID\t|Nama                 \t|Role                    \t|Penyakit                       \n");
         printf("-----------------------------------------------------------------------------------\n");
+        for (int i = 0; i < listUserLength(l); i++)
+        {
+            printf("%d\t|%s             \t|%s                    \t|%s                       \n",ELMT(l,i).id, ELMT(l,i).username, ELMT(l,i).role,ELMT(l,i).riwayat_penyakit);
+            printf("-----------------------------------------------------------------------------------\n");
+        }
+    }
+    else if (mode==1){
+        printf("ID\t|Nama                 \t|Penyakit                       \n");
+        printf("-------------------------------------------------------------\n");
+        for (int i = 0; i < listUserLength(l); i++)
+        {
+            printf("%d\t|%s             \t|%s                       \n", ELMT(l,i).id, ELMT(l,i).username, ELMT(l,i).riwayat_penyakit);
+            printf("-------------------------------------------------------------\n");
+        }
+    } else if(mode==2){
+        printf("ID\t|Nama                 \t|Role                    \t|Banarich                       \n");
+        printf("-----------------------------------------------------------------------------------\n");
+        for (int i = 0; i < listUserLength(l); i++)
+        {
+            printf("%d\t|%s             \t|%s                    \t|%d                       \n",ELMT(l,i).id, ELMT(l,i).username, ELMT(l,i).role,ELMT(l,i).banarich);
+            printf("-----------------------------------------------------------------------------------\n");
+        }
+    } else if(mode==3){
+        printf("ID\t|Nama                 \t|Aura\n");
+        printf("-----------------------------------------------\n");
+        for (int i = 0; i < listUserLength(l); i++)
+        {
+            printf("%d\t|%s             \t|%d\n", ELMT(l,i).id, ELMT(l,i).username, ELMT(l,i).aura);
+            printf("-----------------------------------------------\n");
+        }
+    } else if(mode==4){
+        printf("ID\t|Nama\n");
+        printf("-------------------------\n");
+        for (int i = 0; i < listUserLength(l); i++)
+        {
+            printf("%d\t|%s\n", ELMT(l,i).id, ELMT(l,i).username);
+            printf("-------------------------\n");
+        }
+    } else{
+        printf("mode tidak ada\n");
     }
 }
 

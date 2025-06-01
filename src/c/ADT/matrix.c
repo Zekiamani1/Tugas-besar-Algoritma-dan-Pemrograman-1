@@ -18,7 +18,7 @@ void DeallocateMatrixDenah(Matrix *denah){
 char *CariKodeDariDokter(Matrix *denah,char NamaDokter[]){
     for(int i=0; i<denah->rows; i++){
         for(int j=0; j<denah->cols; j++){
-            if(strcmp(NamaDokter, denah->data[i][j].dokter.username) == 0){
+            if(strcmp(NamaDokter, denah->data[i][j].dokter->username) == 0){
                 return UbahIdxKeKodeRuang(i,j);
             }
         }
@@ -58,7 +58,7 @@ void PrintSemuaAntrian(Matrix *denah){
     PrintDenah(denah);
     for(int i=0; i<denah->rows; i++){
         for(int j=0; j<denah->cols; j++){
-            if(denah->data[i][j].dokter.id != 0){
+            if(denah->data[i][j].dokter->id != 0){
                 PrintRuang(denah->data[i][j]);
             }
         }

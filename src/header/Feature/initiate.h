@@ -1,5 +1,6 @@
 #ifndef _INITIATE_H
 #define _INITIATE_H
+#include <unistd.h> 
 #include "../ADT/listdinuser.h"
 #include "../ADT/user.h"
 #include "util.h"
