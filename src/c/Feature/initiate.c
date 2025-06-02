@@ -1,9 +1,9 @@
 #include "../../header/Feature/initiate.h"
+Matrix denah;
 MapObatPenyakit mapobatpenyakit;
 MapObat mapobat;
 MapPenyakit mappenyakit;
 ListDin listuser;
-Matrix denah;
 Set *usernames;
 int profit;
 

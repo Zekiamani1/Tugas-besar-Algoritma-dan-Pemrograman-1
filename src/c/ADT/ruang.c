@@ -6,6 +6,7 @@ void CreateRuangan(ruang *ruangan,char koderuang[],int kapasitas){
     user u;
     createUser(&u);
     ruangan->dokter = &u;
+    ruangan->dokter->id = 0;
     QueueDokter q;
     initQueue(&q);
     ruangan->antrian = q;

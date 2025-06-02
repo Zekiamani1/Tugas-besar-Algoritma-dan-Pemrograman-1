@@ -1,8 +1,8 @@
 #include "../../header/Feature/HandlePerintah.h"
+extern Matrix denah;
 extern boolean islogin;
 extern user *sessioncontext;
 extern ListDin listuser;
-extern Matrix denah;
 void command(){
     char input[max_usn];
     if (islogin==true){
@@ -26,7 +26,7 @@ void command(){
             int row=UbahKodeRuangKeIdxRow(&input[8]);
             int col = UbahKodeRuangKeIdxCol(&input[8]);
             PrintRuang(denah.data[row][col]);
-        }else if (!strcmpci(input,"lihat_dompet"))
+        }else if (!strcmpci(input,"dompet"))
         {
             lihatDompet(*sessioncontext);
         }else if (!strcmpci(input,"GACHA"))
@@ -172,12 +172,12 @@ void menu(char role[]){
     if(!strcmpci(role,"NL")){
         printf("=========== HELP ===========\n\nKamu belum login sebagai role apapun. Silahkan login terlebih dahulu.\n\n1. LOGIN: Masuk ke dalam akun yang sudah terdaftar\n2. REGISTER: Membuat akun baru\n3. LUPA_PASSWORD: jika anda lupa password akun anda\n4. EXIT: keluar dari program\n5. HELP: menampilkan command list\n");
     }else if(!strcmpci(role,"pasien")){
-        printf("=========== HELP ===========\n\n1. LOGOUT: Keluar dari akun ini\n2. EXIT: keluar dari program\n3. HELP: menampilkan command list\n4.ANTRIAN: untuk menampilkan informasi antrian anda jika sudah daftar checkup \n5. Daftar_Checkup: untuk mendaftarkan diri untuk melakukan checkup\n6. MINUM_OBAT: untuk meminum obat yang diberikan dokter \n7. PENAWAR: untuk memmuntahkan kemabli obat jika anda salah minum obat\n8. PULANGDOK: minta izin kepada dokter untuk pulang\n9. Denah: untuk menampilkan denah rumah sakit\n10. ruangan_kode: untuk menampilkan informasi sebuah rungan, kode diisi dengan kode ruangan misal 'ruangan_A2'\n11. lihat_dompet: untuk melihat dompet anda\n12. GACHA: untuk melakukan gacha banarich\n13. leaderboard: untuk melihat leaderboard banarich semua user\n14. dingin: untuk melihat leaderboard dokter terdingin\n");
+        printf("=========== HELP ===========\n\n1. LOGOUT: Keluar dari akun ini\n2. EXIT: keluar dari program\n3. HELP: menampilkan command list\n4.ANTRIAN: untuk menampilkan informasi antrian anda jika sudah daftar checkup \n5. Daftar_Checkup: untuk mendaftarkan diri untuk melakukan checkup\n6. MINUM_OBAT: untuk meminum obat yang diberikan dokter \n7. PENAWAR: untuk memmuntahkan kemabli obat jika anda salah minum obat\n8. PULANGDOK: minta izin kepada dokter untuk pulang\n9. Denah: untuk menampilkan denah rumah sakit\n10. ruangan_kode: untuk menampilkan informasi sebuah rungan, kode diisi dengan kode ruangan misal 'ruangan_A2'\n11. dompet: untuk melihat dompet anda\n12. GACHA: untuk melakukan gacha banarich\n13. leaderboard: untuk melihat leaderboard banarich semua user\n14. dingin: untuk melihat leaderboard dokter terdingin\n");
     }else if(!strcmpci(role,"dokter")){
-        printf("=========== HELP ===========\n\n1. LOGOUT: Keluar dari akun ini\n2. EXIT: keluar dari program\n3. HELP: menampilkan command list\n4. Diagnosis: untuk mendiagnosis pasien yang ada di barisan terdepan\n5. Ngobatin: untuk mengobati pasien terdepan di antrian\n6. Denah: untuk menampilkan denah rumah sakit\n7. ruangan_kode: untuk menampilkan informasi sebuah rungan, kode diisi dengan kode ruangan misal 'ruangan_A2'\n8. Lihat_dompet: untuk melihat dompet anda\n9. GACHA: untuk melakukan gacha banarich\n10. leaderboard: untuk melihat leaderboard banarich semua user\n11. dingin: untuk melihat leaderboard aura dokter\n12. finansial: untuk melihat laporan keuangan rumah sakit\n");
+        printf("=========== HELP ===========\n\n1. LOGOUT: Keluar dari akun ini\n2. EXIT: keluar dari program\n3. HELP: menampilkan command list\n4. Diagnosis: untuk mendiagnosis pasien yang ada di barisan terdepan\n5. Ngobatin: untuk mengobati pasien terdepan di antrian\n6. Denah: untuk menampilkan denah rumah sakit\n7. ruangan_kode: untuk menampilkan informasi sebuah rungan, kode diisi dengan kode ruangan misal 'ruangan_A2'\n8. dompet: untuk melihat dompet anda\n9. GACHA: untuk melakukan gacha banarich\n10. leaderboard: untuk melihat leaderboard banarich semua user\n11. dingin: untuk melihat leaderboard aura dokter\n12. finansial: untuk melihat laporan keuangan rumah sakit\n");
 
     }else if(!strcmpci(role,"manager")){
-        printf("=========== HELP ===========\n\n1. LOGOUT: Keluar dari akun ini\n2. EXIT: keluar dari program\n3. HELP: menampilkan command list\n4. lihat: untuk menampilkan daftar user, gunakan dengan nama role yang diingikan lihat_dokter untuk menampilkan dokter saja, lihat_pasien untuk menampilkan pasien saja, dan lihat_user untuk menampilkan semua user. \n5. cari: untuk mecari user berdasarkan nama atau id, gunakan format seperti command lihat, yaitu seperti cari_dokter,atau cari_user\n6. SEMUA_ANTRIAN: menampilkan semua antrian pada semua ruangan \n7.Tambah_dokter: untuk menambahkan user dokter baru \n8.ASSIGN_DOKTER: untuk meng-assign user ke sebuah ruangan\n9. Denah: untuk menampilkan denah rumah sakit\n10. ruangan_kode: untuk menampilkan informasi sebuah rungan, kode diisi dengan kode ruangan misal 'ruangan_A2'\n11. Lihat_dompet: untuk melihat dompet anda\n12. GACHA: untuk melakukan gacha banarich\n13. leaderboard: untuk melihat leaderboard banarich semua user\n14. dingin: untuk melihat leaderboard aura dokter\n15. finansial: untuk melihat laporan keuangan rumah sakit\n16. finansial: untuk melihat laporan keuangan rumah sakit\n");
+        printf("=========== HELP ===========\n\n1. LOGOUT: Keluar dari akun ini\n2. EXIT: keluar dari program\n3. HELP: menampilkan command list\n4. lihat: untuk menampilkan daftar user, gunakan dengan nama role yang diingikan lihat_dokter untuk menampilkan dokter saja, lihat_pasien untuk menampilkan pasien saja, dan lihat_user untuk menampilkan semua user. \n5. cari: untuk mecari user berdasarkan nama atau id, gunakan format seperti command lihat, yaitu seperti cari_dokter,atau cari_user\n6. SEMUA_ANTRIAN: menampilkan semua antrian pada semua ruangan \n7.Tambah_dokter: untuk menambahkan user dokter baru \n8.ASSIGN_DOKTER: untuk meng-assign user ke sebuah ruangan\n9. Denah: untuk menampilkan denah rumah sakit\n10. ruangan_kode: untuk menampilkan informasi sebuah rungan, kode diisi dengan kode ruangan misal 'ruangan_A2'\n11. dompet: untuk melihat dompet anda\n12. GACHA: untuk melakukan gacha banarich\n13. leaderboard: untuk melihat leaderboard banarich semua user\n14. dingin: untuk melihat leaderboard aura dokter\n15. finansial: untuk melihat laporan keuangan rumah sakit\n16. finansial: untuk melihat laporan keuangan rumah sakit\n");
     }
 }
 

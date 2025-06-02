@@ -4,7 +4,7 @@
 #define MAX_ROWS 100
 #define MAX_COLS 100
 typedef struct{
-    ruang data[MAX_ROWS][MAX_COLS];
+    ruang **data;
     int rows;
     int cols;
 } Matrix;

@@ -1,6 +1,7 @@
 #include "../../header/Feature/manajerial.h"
 extern ListDin listuser;
 extern Set *usernames;
+
 void TambahDokter(){
     printf("\n====================Tambah Dokter====================\n");
     user userbaru;
@@ -116,7 +117,7 @@ void CariUser(char role[]){
     } else if(base==3 && !(strcmp(role,"pasien"))){
         char penyakit[max_usn];
         printf("masukkan nama penyakit: ");
-        scanf("%s", penyakit);
+        scanf(" %[^\n]s", penyakit);
         for (int i = 0; i < listUserLength(temp); i++)
         {
             if(!(strcmpci(ELMT(temp,i).riwayat_penyakit,penyakit))){

@@ -2,11 +2,13 @@
 void CreateMatrixDenah(Matrix *denah, int rows, int cols,int kapasitasRuang){
     denah->rows = rows;
     denah->cols = cols;
-    ruang r;
-    for(int i=0; i<rows; i++){
-        for(int j=0; j<cols; j++){
-                CreateRuangan(&r,UbahIdxKeKodeRuang(i,j),kapasitasRuang);
-            denah->data[i][j] = r;
+    // Allocate memory for rows
+    denah->data = (ruang **)malloc(rows * sizeof(ruang *));
+    for (int i = 0; i < rows; i++) {
+        // Allocate memory for columns in each row
+        denah->data[i] = (ruang *)malloc(cols * sizeof(ruang));
+        for (int j = 0; j < cols; j++) {
+            CreateRuangan(&denah->data[i][j], UbahIdxKeKodeRuang(i, j), kapasitasRuang);
         }
     }
 }
