@@ -64,7 +64,9 @@ char* RLE(char* src)
 char* to_lowercase(const char* str) {
     char* lower = strdup(str);
     for (int i = 0; lower[i]; i++) {
-        lower[i] = tolower(lower[i]);
+        if (lower[i] >= 'A' && lower[i] <= 'Z') {
+            lower[i] = lower[i] + ('a' - 'A');
+        }
     }
     return lower;
 }

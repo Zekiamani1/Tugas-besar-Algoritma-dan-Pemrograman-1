@@ -4,7 +4,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <ctype.h>
 char* RLE(char* src);
 //mengembalikan string berisikan run length encoded dari input
 int baca(FILE *input,char format[],char separator,int n,...);
